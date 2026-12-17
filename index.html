@@ -151,7 +151,6 @@ body.focus #focusExit{display:block;position:fixed;top:12px;left:12px;z-index:40
  .pagebar .btn,.pagecount{font-size:13px}
  .pagecount{gap:4px}
  .pagecount input{width:56px;padding:4px}
- #markPageRead{display:none!important}
  .toolbar input,.toolbar select,.field,.pagecount input{font-size:16px}
 }
 @media(max-width:760px){
@@ -1162,6 +1161,7 @@ function openSurah(s){kbGoSurah(s);state.lastSurah=s;save()}
 function openAyah(k){let i=AYAT.findIndex(x=>x[0]+':'+x[1]===k);if(i>-1)showPage(pageForAyahIndex(i))}
 function toggleBookmark(k){state.bookmarks=state.bookmarks.includes(k)?state.bookmarks.filter(x=>x!==k):[...state.bookmarks,k];save();renderKhatma();toast('Закладка обновлена')}function copyAyah(k){let [s,a,t]=AYAT.find(x=>x[0]+':'+x[1]===k);let text=ayahText(s,a,t);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast('Аят скопирован')).catch(()=>toast('Не удалось скопировать в этом браузере'));else toast('Копирование здесь не поддерживается')}
 function setReadPage(p){let k=todayKey();state.readPages=state.readPages||{};let arr=state.readPages[k]=state.readPages[k]||[];state.lastPage=p;if(arr.length===0&&(state.read[k]||0)>0){/* قراءات قديمة بلا أرقام صفحات */}if(arr.includes(p)){save();return false}arr.push(p);state.read[k]=Math.max(state.read[k]||0,0)+1;state.read[k]=Math.min(604,state.read[k]);save();renderHome();renderKhatma();return true}
+function removeReadPage(p){let k=todayKey();state.readPages=state.readPages||{};let arr=state.readPages[k]=state.readPages[k]||[];if(!arr.includes(p))return false;state.readPages[k]=arr.filter(x=>x!==p);state.read[k]=Math.max(0,(state.read[k]||0)-1);save();renderHome();renderKhatma();return true}
 const JUZ_STARTS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 function juzForAyah(s,a){let idx=firstIndex(s)+a-1,j=1;for(let k=1;k<JUZ_STARTS.length;k++){let [js,ja]=JUZ_STARTS[k];if(idx>=firstIndex(js)+ja-1)j=k+1;else break}return j}
 let _TD=null;const TAFSIR_DATA=new Proxy({},{get(_,k){if(_TD===null){try{_TD=JSON.parse(document.getElementById('tafsir-json').textContent)}catch(e){_TD={}}}return _TD[k]}});function tafsirHtml(s,a){return TAFSIR_DATA[s+":"+a]?"":""}
@@ -1172,7 +1172,7 @@ function pageHtml(p){let start=PAGES[p]-1,end=PAGES[p+1]-1;let html='';let first
 function markSurah(n){$('surahSelect').value=n;document.querySelectorAll('#surahList .surah').forEach(b=>b.classList.toggle('selected',+b.dataset.s===n))}
 function markJuz(p){const i=PAGES[p]-1,[s,a]=AYAT[i],j=juzForAyah(s,a);document.querySelectorAll('#juzList .surah').forEach(b=>b.classList.toggle('selected',+b.dataset.juz===j))}
 function showPage(p){p=Math.max(1,Math.min(604,Math.round(p)||1));state.lastPage=p;save();$('pageNum').value=p;$('pageReader').innerHTML=pageHtml(p);markJuz(p);$('prevPage').disabled=p===1;$('nextPage').disabled=p===604;let n=kbCurSurah();state.lastSurah=n;markSurah(n);if($('pageCard').getBoundingClientRect().top<0)$('pageCard').scrollIntoView({block:'start'})}
-$('pageNum').onchange=e=>showPage(+e.target.value);$('prevPage').onclick=()=>showPage(state.lastPage-1);$('nextPage').onclick=()=>showPage(state.lastPage+1);$('markPageRead').onclick=()=>{toast(setReadPage(state.lastPage)?'Страница добавлена к достижениям дня':'Эта страница уже засчитана сегодня')};$('bookmarkCurrent').onclick=()=>{let p=state.lastPage;let i=PAGES[p-1];let [s,a]=AYAT[i];let k=s+':'+a;if(!state.bookmarks.includes(k))state.bookmarks.push(k);save();renderKhatma();toast('Место чтения сохранено')};
+$('pageNum').onchange=e=>showPage(+e.target.value);$('prevPage').onclick=()=>showPage(state.lastPage-1);$('nextPage').onclick=()=>showPage(state.lastPage+1);$('markPageRead').onclick=()=>toggleReadMark();$('bookmarkCurrent').onclick=()=>{let p=state.lastPage;let i=PAGES[p-1];let [s,a]=AYAT[i];let k=s+':'+a;if(!state.bookmarks.includes(k))state.bookmarks.push(k);save();renderKhatma();toast('Место чтения сохранено')};
 function todayKey(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 let prayerSettings=(()=>{try{return JSON.parse(localStorage.getItem('wird_prayer_settings')||'{}')}catch(e){return {}}})();
 function savePS(){try{localStorage.setItem('wird_prayer_settings',JSON.stringify(prayerSettings))}catch(e){toast('Не удалось сохранить настройки локально')}}
@@ -2792,5 +2792,64 @@ function showNativeReminder(kind,title,body){
  }
 })();
 </script>
+<script id="page-read-toggle-script">
+(()=>{
+ const button=$('markPageRead');
+ function completed(){
+  const pages=(state.readPages&&state.readPages[todayKey()])||[];
+  return pages.includes(state.lastPage);
+ }
+ window.toggleReadMark=function(){
+  if(completed()){
+   removeReadPage(state.lastPage);
+   toast('Отметка чтения снята');
+  }else{
+   setReadPage(state.lastPage);
+   toast('Страница отмечена как прочитанная');
+  }
+  syncReadMark();
+ };
+ window.syncReadMark=function(){
+  const on=completed();
+  button.classList.toggle('saved',on);
+  button.textContent=on?'✓ Прочитано сегодня':'Я дочитал(а) эту страницу';
+  button.setAttribute('aria-pressed',on?'true':'false');
+
+  let toolbar=document.getElementById('pageReadToolbar');
+  if(!toolbar){
+   const actions=document.querySelector('#quran .readerhead .actions');
+   if(actions){
+    toolbar=document.createElement('button');
+    toolbar.type='button';
+    toolbar.id='pageReadToolbar';
+    toolbar.className='btn';
+    toolbar.onclick=toggleReadMark;
+    actions.appendChild(toolbar);
+   }
+  }
+  if(toolbar){
+   toolbar.classList.toggle('saved',on);
+   toolbar.textContent=on?'✓ Прочитано':'Прочитал';
+   toolbar.title=on?'Снять отметку чтения':'Отметить страницу как прочитанную';
+   toolbar.setAttribute('aria-pressed',on?'true':'false');
+  }
+
+  const dock=document.querySelector('.dock [data-for="markPageRead"]');
+  if(dock){
+   dock.classList.toggle('saved',on);
+   dock.setAttribute('aria-pressed',on?'true':'false');
+   dock.title=on?'Снять отметку чтения':'Отметить страницу как прочитанную';
+  }
+ };
+ const originalShow=showPage;
+ showPage=function(p){originalShow(p);setTimeout(syncReadMark,0)};
+ const render=renderKhatma;
+ renderKhatma=function(){render.apply(this,arguments);syncReadMark()};
+ setTimeout(syncReadMark,0);
+})();
+</script>
+<style>
+#pageReadToolbar.saved,#markPageRead.saved{background:#2f7d62!important;border-color:#2f7d62!important;color:#fff!important}
+</style>
 <script src="./pwa.js"></script>
 </body></html>
