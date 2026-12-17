@@ -1,5 +1,12 @@
 (function () {
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isIOSChromium =
+    isIOS &&
+    /CriOS|Chrome|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(navigator.userAgent);
+  const isMobileSafari =
+    isIOS &&
+    !isIOSChromium &&
+    /Safari/.test(navigator.userAgent);
   const isStandalone =
     window.navigator.standalone === true ||
     window.matchMedia("(display-mode: standalone)").matches;
@@ -33,7 +40,16 @@
     const action = document.getElementById("nibrasPwaAction");
 
     if (isIOS && !isStandalone) {
-      text.textContent = "Для установки: нажмите «Поделиться» в Safari, затем «На экран Домой». На iPhone точные фоновые будильники требуют настольное приложение и не гарантируют звук после полного закрытия.";
+      if (isIOSChromium) {
+        text.textContent = "Вы открыли Нибрас из Chrome. iOS не разрешает автоматически переключиться в Safari. Скопируйте ссылку, откройте Safari и нажмите «Поделиться» → «На экран Домой».";
+        action.textContent = "Скопировать ссылку";
+      } else if (isMobileSafari) {
+        text.textContent = "Для установки нажмите «Поделиться» в Safari, затем «На экран Домой».";
+        action.textContent = "Установить";
+      } else {
+        text.textContent = "Для установки откройте этот адрес в Safari и нажмите «Поделиться» → «На экран Домой».";
+        action.textContent = "Скопировать ссылку";
+      }
     } else if (installPrompt) {
       text.textContent = "Установите Нибрас аль-Хакк как приложение для быстрого и автономного запуска.";
     } else {
@@ -43,15 +59,26 @@
 
     action.onclick = async function () {
       if (isIOS && !isStandalone) {
-        if (navigator.share) {
+        if (isIOSChromium) {
           try {
-            await navigator.share({
-              title: "Нибрас аль-Хакк",
-              url: location.href
-            });
+            await navigator.clipboard.writeText(location.href);
+            text.textContent = "Ссылка скопирована. Откройте Safari вручную, вставьте адрес и нажмите «Поделиться» → «На экран Домой».";
+          } catch (_) {
+            text.textContent = "Скопируйте адрес из строки браузера, откройте Safari вручную и нажмите «Поделиться» → «На экран Домой».";
+          }
+          return;
+        }
+        if (isMobileSafari && navigator.share) {
+          try {
+            await navigator.share({ title: "Нибрас аль-Хакк", url: location.href });
           } catch (_) {}
-        } else {
-          text.textContent = "Нажмите «Поделиться» в Safari → «На экран Домой».";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(location.href);
+          text.textContent = "Ссылка скопирована. Откройте Safari вручную.";
+        } catch (_) {
+          text.textContent = "Скопируйте адрес из строки браузера и откройте его в Safari.";
         }
         return;
       }
