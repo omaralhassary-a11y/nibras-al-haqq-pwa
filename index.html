@@ -1009,6 +1009,7 @@ body.focus #barsHandle{
   <div class="coach-actions"><button class="btn primary" id="coachPlay" type="button">▶ Начать тренировку</button><button class="btn" id="coachPause" type="button">Ⅱ Пауза</button><button class="btn" id="coachStop" type="button">■ Стоп</button></div>
   <div class="coach-status" id="coachStatus" data-state="idle" role="status" aria-live="polite">Выберите диапазон аятов и нажмите «Начать».</div>
   <div class="coach-pronunciation" id="coachPronunciation" dir="ltr" lang="ru" hidden></div>
+  <details class="special-arabic-sounds"><summary>Особые арабские звуки</summary><p>У этих букв нет точного эквивалента русскими буквами. Их читает учитель арабского чтения отдельно: <b dir="rtl" lang="ar">ح ع غ ص ض ط ظ ق ث ذ خ ء ه ة</b></p><small>Произношение: по-арабски, слушая шейха Махмуда Халиля аль-Хусари. Русская транскрипция здесь не используется.</small></details>
   <div class="coach-progress" aria-hidden="true"><i id="coachProgress"></i></div>
 </div>
 <div class="card" id="pageCard"><div class="pageview" id="pageReader"></div><div class="pagebar"><div class="pagerow"><button class="btn" id="prevPage">→ Предыдущая</button><label class="pagecount">Страница <input id="pageNum" type="number" inputmode="numeric" min="1" max="604" value="1" class="field"> из 604</label><button class="btn" id="nextPage">Следующая ←</button></div><div class="dock"><button type="button" data-for="indexBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Оглавление</button><button type="button" data-for="bookmarkCurrent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Сохранить</button><button type="button" data-for="tajweedBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Таджвид</button><button type="button" data-for="qMinus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l6-14 6 14M6.5 14h7M17 8h5"/></svg>Меньше</button><button type="button" data-for="qPlus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l6-14 6 14M4.5 14h7M16 8h6M19 5v6"/></svg>Больше</button><button type="button" data-for="focusBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>Чтение</button></div></div><button class="btn primary" id="markPageRead">Я дочитал(а) эту страницу</button></div></div>
@@ -3197,6 +3198,9 @@ function showNativeReminder(kind,title,body){
 .quran-pronunciation{margin:8px 0 14px;padding:10px 12px;border-right:3px solid var(--gold,#d7b76d);border-radius:8px;background:var(--soft);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.75;text-align:left;direction:ltr}
 .quran-pronunciation::before{content:"Произношение: ";display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase}
 .coach-pronunciation{margin:10px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.7;text-align:left;direction:ltr}
+.special-arabic-sounds{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px;line-height:1.55}
+.special-arabic-sounds summary{cursor:pointer;font-weight:700}
+.special-arabic-sounds p{margin:8px 0 5px}
 </style>
 <script src="./pwa.js"></script>
 </body></html>
