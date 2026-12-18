@@ -1,9 +1,10 @@
-const CACHE = "nibras-pwa-v10";
+const CACHE = "nibras-pwa-v11";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./landing.html",
   "./pwa.js",
+  "./quran_ru_transliteration.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
