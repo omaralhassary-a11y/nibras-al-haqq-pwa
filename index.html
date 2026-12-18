@@ -1026,7 +1026,7 @@ body.focus #barsHandle{
 <section id="hadiths" class="section"><div class="grid"><div class="card span-12"><div class="hadith-intro"><div><h3 style="margin:0">Сорок хадисов ан-Навави</h3><p class="muted" style="margin:5px 0 0">Текст сорока двух хадисов, удобно расположенный для чтения и справок.</p></div><span class="hadith-count">۞ 42 хадиса</span></div><div id="hadithList"><input id="hadithSearch" class="hadith-search" type="search" placeholder="Поиск по названию хадиса, передатчику или слову из текста…" aria-label="Поиск по хадисам"><div class="hadith-grid" id="hadithGrid" style="margin-top:14px"></div></div><div id="hadithDetail" class="hadith-detail hidden"></div></div></div></section>
 <section id="qibla" class="section"><div class="grid"><div class="card span-12"><div class="statrow"><div><h3>Направление киблы</h3><p class="muted">Расчёт направления на Мекку по вашим координатам — без интернета</p></div><span class="pill">Компас и направление</span></div><div class="notice">Используйте местоположение, сохранённое в разделе «Время намаза», или обновите его кнопкой «Определить моё местоположение». Расчётное направление приблизительное; для компаса нужно устройство с датчиком ориентации.</div><div class="qibla-layout"><div class="compass" id="compass"><div class="compass-ring"><span class="north">Север N</span><span class="east">Восток E</span><span class="south">Юг S</span><span class="west">Запад W</span><div class="needle" id="qiblaNeedle"><div class="needle-tip"></div><div class="needle-tail"></div></div><div class="compass-center">Нибрас</div></div></div><div class="qibla-info"><div class="big" id="qiblaDegree">—°</div><p id="qiblaDirection" class="muted">Рассчитать направление киблы от вашего местоположения</p><button class="btn primary" id="qiblaCalc">Рассчитать направление</button><button class="btn" id="compassStart">Включить живой компас</button><p class="muted" id="compassStatus">Если датчик компаса не работает, ориентируйтесь по показанному углу.</p><button class="btn" onclick="tab('prayer')">Настройка местоположения и времени намаза</button></div></div></div></div></section>
 <section id="memorize" class="section"><div class="grid"><div class="card span-12"><div class="statrow"><div><h3>Заучивание и повторение Корана</h3><p class="muted">Выберите суру, проверьте, как вы помните её наизусть, и отметьте повторённые аяты. Всё сохраняется на вашем устройстве.</p></div><span class="pill">Личное повторение</span></div><div class="toolbar"><label>Сура <select id="memorizeSurah" class="field" style="min-width:190px"></select></label><label>Аят <input id="memorizeAyah" type="number" min="1" value="1" class="field" style="width:90px"></label><button class="btn primary" id="memorizeLoad">Начать повторение</button><button class="btn" id="memorizeRandom">Случайный аят</button></div><div class="notice">Предлагаемый способ: внимательно прочитайте аят, затем скройте текст и попробуйте воспроизвести его наизусть, после чего покажите его для проверки. Это самостоятельная тренировка, а не автоматическая проверка чтения.</div><div class="card" style="background:var(--soft);margin-top:14px"><div class="muted" id="memorizeRef">Сура Аль-Фатиха — аят 1</div><div class="ayahtext" id="memorizeText" style="font-size:27px;line-height:2.1">Выберите аят, чтобы начать</div><div class="actions" style="margin-top:12px"><button class="btn primary" id="memorizeHide">Скрыть аят</button><button class="btn" id="memorizeDone">Повторил(а) и усвоил(а) ✓</button><button class="btn" id="memorizeNext">Следующий аят</button></div></div><div class="statrow" style="margin-top:16px"><div><div class="muted">Аяты, отмеченные как усвоенные</div><div class="big" id="memorizeCount">0 аятов</div></div><button class="btn" id="memorizeShowList">Показать журнал повторения</button></div><div id="memorizeList" class="hidden"></div></div></div></section>
-<section id="adhkar" class="section"><div class="grid"><div class="card span-12"><h3>Центр азкаров</h3><input id="dhikrSearch" class="field" placeholder="Поиск зикра или раздела…" style="width:100%;margin-bottom:10px"><div class="dchips"><button class="btn active" data-dhikr="morning">Утро</button><button class="btn" data-dhikr="evening">Вечер</button><button class="btn" data-dhikr="after">После намаза</button><button class="btn" data-dhikr="sleep">Сон</button><button class="btn" data-dhikr="wake">Пробуждение</button><button class="btn" data-dhikr="daily">День и дом</button><button class="btn" data-dhikr="wudu">Омовение и азан</button><button class="btn" data-dhikr="occasions">Случаи и ситуации</button><button class="btn" data-dhikr="travel">Путешествие</button><button class="btn" data-dhikr="distress">Тяготы и печали</button><button class="btn" data-dhikr="quran">Коранические дуа</button><button class="btn" data-dhikr="general">Общие азкары</button></div><div id="dhikrList"></div></div><div class="card span-12"><h3>Электронные чётки</h3><div class="big" id="tasbihCount">0</div><div class="actions"><button class="btn primary" id="tasbihAdd">Тасбих</button><button class="btn" id="tasbihReset">Сбросить счётчик</button></div></div></div></section>
+<section id="adhkar" class="section"><div class="grid"><div class="card span-12"><h3>Центр азкаров</h3><div class="dhikr-voice-box"><strong>Голосовые напоминания об азкарах</strong><p class="muted">Установите местное время для утренних и вечерних азкаров. На iPhone голос работает, только пока PWA открыто; iOS может приостановить его при блокировке экрана.</p><label class="checkrow"><input type="checkbox" id="dhikrVoiceEnabled"><span>Включить звуковые напоминания</span></label><div class="toolbar dhikr-voice-controls"><label>Утренние азкары<input class="field" id="dhikrMorningTime" type="time" value="07:00"></label><label>Вечерние азкары<input class="field" id="dhikrEveningTime" type="time" value="17:00"></label><button class="btn" id="dhikrVoiceTest" type="button">Проверить голос</button></div><div id="dhikrVoiceStatus" class="muted" role="status" aria-live="polite">Голос произносит короткое напоминание на арабском. Нажмите проверку один раз, чтобы разрешить звук.</div></div><input id="dhikrSearch" class="field" placeholder="Поиск зикра или раздела…" style="width:100%;margin-bottom:10px"><div class="dchips"><button class="btn active" data-dhikr="morning">Утро</button><button class="btn" data-dhikr="evening">Вечер</button><button class="btn" data-dhikr="after">После намаза</button><button class="btn" data-dhikr="sleep">Сон</button><button class="btn" data-dhikr="wake">Пробуждение</button><button class="btn" data-dhikr="daily">День и дом</button><button class="btn" data-dhikr="wudu">Омовение и азан</button><button class="btn" data-dhikr="occasions">Случаи и ситуации</button><button class="btn" data-dhikr="travel">Путешествие</button><button class="btn" data-dhikr="distress">Тяготы и печали</button><button class="btn" data-dhikr="quran">Коранические дуа</button><button class="btn" data-dhikr="general">Общие азкары</button></div><div id="dhikrList"></div></div><div class="card span-12"><h3>Электронные чётки</h3><div class="big" id="tasbihCount">0</div><div class="actions"><button class="btn primary" id="tasbihAdd">Тасбих</button><button class="btn" id="tasbihReset">Сбросить счётчик</button></div></div></div></section>
 <section id="history" class="section"><div class="grid">
 <div class="card span-12"><div class="statrow"><div><h3 style="margin:0">Итоги последних 7 дней</h3><div class="muted" id="hWeekNote"></div></div><span class="pill">Хранится на вашем устройстве</span></div><div class="statrow hstats" id="hWeekStats"></div><div class="wkbars" id="hWeekBars"></div></div>
 <div class="card span-8"><div class="hist-head"><button class="btn" id="hPrev" onclick="histMonth(-1)" aria-label="Предыдущий месяц">→</button><div style="text-align:center"><b id="hMonthTitle" style="font-size:18px"></b><div><button class="btn" style="padding:3px 10px;font-size:12px;margin-top:4px" onclick="histToday()">Сегодня</button></div></div><button class="btn" id="hNext" onclick="histMonth(1)" aria-label="Следующий месяц">←</button></div><div class="cal-wd" id="hWd"></div><div class="cal-grid" id="hCal"></div><p class="muted" style="font-size:12px;margin:12px 0 0">Каждая точка — отмеченный намаз, а знак ✦ означает завершённые утренние и вечерние азкары. Нажмите на любой день, чтобы просмотреть или изменить его.</p></div>
@@ -3109,6 +3109,123 @@ function showNativeReminder(kind,title,body){
 </script>
 <style>
 #pageReadToolbar.saved,#markPageRead.saved{background:#2f7d62!important;border-color:#2f7d62!important;color:#fff!important}
+.dhikr-voice-box{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.dhikr-voice-box>p{margin:6px 0 10px}
+.dhikr-voice-controls{align-items:flex-end;gap:10px}
+.dhikr-voice-controls label{display:grid;gap:5px;font-size:13px}
+.dhikr-voice-controls input[type=time]{min-width:130px}
+#dhikrVoiceStatus{margin-top:8px}
 </style>
+<script id="dhikr-voice-reminders">
+(()=>{
+ const enabled=$('dhikrVoiceEnabled'),morning=$('dhikrMorningTime'),evening=$('dhikrEveningTime'),test=$('dhikrVoiceTest'),status=$('dhikrVoiceStatus');
+ if(!enabled||!morning||!evening||!test||!status)return;
+ const prefs=state.dhikrVoiceReminder=state.dhikrVoiceReminder||{enabled:false,morning:'07:00',evening:'17:00',last:{}};
+ prefs.last=prefs.last||{};
+ const retryAt={};
+ const times={morning,evening};
+ const phrases={morning:'حان وقت أذكار الصباح',evening:'حان وقت أذكار المساء'};
+ function setStatus(message){status.textContent=message}
+ function savePrefs(){save()}
+ function validTime(value){return /^\d{2}:\d{2}$/.test(value)}
+ function sync(){
+  enabled.checked=!!prefs.enabled;
+  morning.value=validTime(prefs.morning)?prefs.morning:'07:00';
+  evening.value=validTime(prefs.evening)?prefs.evening:'17:00';
+ }
+ function speak(kind){
+  if(!('speechSynthesis'in window)||typeof window.SpeechSynthesisUtterance!=='function'){
+   setStatus('Голосовое воспроизведение не поддерживается этим браузером.');
+   return 'unsupported';
+  }
+  const speech=window.speechSynthesis,voices=speech.getVoices(),arabic=voices.find(v=>/^ar([-_]|$)/i.test(v.lang));
+  if(voices.length&&!arabic){
+   setStatus('На устройстве не найден арабский голос. Установите арабский голос в настройках iPhone.');
+   return 'unsupported';
+  }
+  if(speech.speaking||speech.pending){
+   setStatus('Сейчас уже звучит голосовое сообщение; попробуйте проверить звук после его завершения.');
+   return 'busy';
+  }
+  if(typeof window.__nibrasBeginDhikrVoice==='function'&&!window.__nibrasBeginDhikrVoice()){
+   setStatus('Сейчас звучит азан; напоминание будет повторно проверено через минуту.');
+   return 'busy';
+  }
+  try{
+   speech.cancel();
+   const utterance=new SpeechSynthesisUtterance(phrases[kind]);
+   utterance.lang='ar-SA';
+   utterance.rate=0.88;
+   if(arabic)utterance.voice=arabic;
+   utterance.onstart=()=>setStatus('Воспроизводится звуковое напоминание об азкарах.');
+   utterance.onend=()=>setStatus('Голосовые напоминания включены. Оставляйте приложение открытым.');
+   utterance.onerror=event=>{
+    setStatus('Не удалось воспроизвести арабскую речь'+(event.error?': '+event.error:'')+'. Проверьте голосовые настройки устройства.');
+    if('Notification'in window&&Notification.permission==='granted')showNibrasNotification('Напоминание об азкарах',phrases[kind],'dhikr-voice-'+kind);
+   };
+   speech.speak(utterance);
+   return 'queued';
+  }catch(error){
+   setStatus('Не удалось запустить голосовое напоминание: '+(error&&error.message?error.message:'ошибка воспроизведения'));
+   return 'unsupported';
+  }
+ }
+ function markDone(kind,day){prefs.last[kind]=day;savePrefs()}
+ function checkDue(){
+  if(!prefs.enabled)return;
+  const now=new Date(),day=todayKey(),minute=now.getHours()*60+now.getMinutes();
+  Object.keys(times).forEach(kind=>{
+   const time=times[kind].value;
+   if(!validTime(time)||prefs.last[kind]===day||minute<(+time.slice(0,2))*60+(+time.slice(3,5))||minute-(+time.slice(0,2))*60-(+time.slice(3,5))>2)return;
+   if(document.hidden){
+    if('Notification'in window&&Notification.permission==='granted'){
+     showNibrasNotification('Напоминание об азкарах',phrases[kind],'dhikr-voice-'+kind);
+     markDone(kind,day);
+    }
+    return;
+   }
+   if(retryAt[kind]&&Date.now()<retryAt[kind])return;
+   const result=speak(kind);
+   if(result==='busy'){retryAt[kind]=Date.now()+60000;return}
+   if(result==='unsupported'&&'Notification'in window&&Notification.permission==='granted'){
+    showNibrasNotification('Напоминание об азкарах',phrases[kind],'dhikr-voice-'+kind);
+   }
+   markDone(kind,day);
+  });
+ }
+ sync();
+ enabled.addEventListener('change',async()=>{
+  prefs.enabled=enabled.checked;
+  savePrefs();
+  if(!prefs.enabled){
+   if('speechSynthesis'in window)window.speechSynthesis.cancel();
+   setStatus('Голосовые напоминания выключены.');
+   return;
+  }
+  let permission='unsupported';
+  if('Notification'in window){
+   permission=Notification.permission;
+   if(permission==='default'){
+    try{permission=await Notification.requestPermission()}
+    catch(error){setStatus('Не удалось запросить разрешение на уведомления: '+(error&&error.message?error.message:'ошибка'));return}
+   }
+  }
+  if(permission==='granted')setStatus('Напоминания включены. Для голосовых уведомлений оставьте PWA открытым; при желании нажмите «Проверить голос».');
+  else if(permission==='denied')setStatus('Уведомления запрещены. Голос работает только при открытом приложении; разрешение можно изменить в настройках браузера.');
+  else setStatus('В этой версии браузера системные уведомления недоступны. Голос возможен, пока приложение открыто.');
+ });
+ Object.keys(times).forEach(kind=>times[kind].addEventListener('change',()=>{
+  prefs[kind]=times[kind].value;
+  savePrefs();
+ }));
+ test.addEventListener('click',()=>{
+  const result=speak('morning');
+  if(result==='queued')setStatus('Проверка отправлена на арабском. Если звука нет, проверьте наличие арабского голоса на устройстве.');
+ });
+ setInterval(checkDue,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDue()});
+ window.addEventListener('focus',checkDue);
+})();
+</script>
 <script src="./pwa.js"></script>
 </body></html>
