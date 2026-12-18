@@ -998,7 +998,7 @@ body.focus #barsHandle{
 <aside class="card quran-sidebar" id="quranIndex"><div class="quran-sidebar-head"><button class="btn" id="indexClose">✕ Закрыть</button><h3 style="margin:0">Оглавление</h3><small class="muted">114 сур и 30 джузов</small><div class="indextabs"><button type="button" class="btn primary" id="tabSurahs" aria-pressed="true">Суры</button><button type="button" class="btn" id="tabJuz" aria-pressed="false">Джузы</button></div><div class="toolbar"><input id="surahSearch" placeholder="Поиск по названию или номеру суры…"></div></div><div class="surahlist" id="surahList"></div><div class="surahlist hidden" id="juzList"></div></aside>
 <div class="quran-content"><div class="card"><div class="quran-translation-source" role="note">Русский перевод Корана: Эльмир Кулиев. Перевод добавлен отдельно от арабского текста.</div><div class="readerhead"><div><h3 style="margin:0">Благородный Мусхаф</h3><small class="muted">Выберите суру в оглавлении или проведите по странице для перехода</small><small class="muted kbhint">Клавиатура: ← следующая страница · → предыдущая страница · ↑ ↓ прокрутка страницы вверх и вниз</small></div><div class="actions"><button class="btn" id="indexBtn" aria-controls="quranIndex" aria-expanded="false">☰ Оглавление</button><button class="btn" id="tajweedBtn">Упрощённая раскраска таджвида: выкл.</button><button class="btn" id="qMinus" aria-label="Уменьшить шрифт">А−</button><button class="btn" id="translationBtn" title="Перевод Эльмира Кулиева" onclick="toggleQuranTranslation()">Перевод: выкл.</button><button class="btn" id="qPlus" aria-label="Увеличить шрифт">А+</button><button class="btn" id="focusBtn">Режим чтения</button></div></div><div class="toolbar" style="margin-top:15px"><select id="surahSelect" aria-label="Выберите суру" style="flex:1"></select><button class="btn" id="bookmarkCurrent">☆ Сохранить место</button></div><div class="tjlegend hidden" id="tajweedLegend"><div><span class="k tj-madd">آ</span> мадд со знаком мадды</div><div><span class="k tj-maddt">ـٰ</span> естественный мадд с малой алифом</div><div><span class="k tj-ghunna">نّ</span> гунна: нун или мим с ташдидом</div><div><span class="k tj-qalqala">قْ</span> калькаля: буквы ق ط ب ج د с сукуном</div><div><span class="k tj-iqlab">نۢ</span> икляб: малый мим перед буквой ب</div><p>Упрощённая раскраска основана на знаках, написанных в Мусхафе; она не охватывает ихфа, идгам и подробные правила мадда и не заменяет обучения у учителя таджвида.</p></div></div>
 <div class="card coach-card" id="readingCoach">
-  <h3><span>معلم القراءة</span><small class="muted">محمود خليل الحصري</small></h3>
+  <h3><span>Учитель чтения</span><small class="muted">Чтец: Махмуд Халиль аль-Хусари</small></h3>
   <div class="coach-controls">
     <label>Сура<select id="coachSurah" aria-label="Сура для тренировки"></select></label>
     <label>Начальная آية<input id="coachAyahStart" type="number" min="1" value="1" inputmode="numeric"></label>
@@ -1697,7 +1697,7 @@ const RU_TRANSLATIONS=(function(){try{return JSON.parse(document.getElementById(
  const startInput = $("coachAyahStart");
  const endInput = $("coachAyahEnd");
  const readerIdentifier = "ar.husary";
- const readerName = "محمود خليل الحصري";
+ const readerName = "Махмуд Халиль аль-Хусари";
  const repeatSelect = $("coachRepeat");
  const speedSelect = $("coachSpeed");
  const status = $("coachStatus");
@@ -1777,7 +1777,7 @@ const RU_TRANSLATIONS=(function(){try{return JSON.parse(document.getElementById(
   audio.load();
   clearHighlight();
   progress.style.width = "0";
-  setStatus(message || "التدريب متوقف.", "idle");
+  setStatus(message || "Тренировка остановлена.", "idle");
   pauseButton.textContent = "Ⅱ Пауза";
  }
  function loadAndPlay() {
@@ -1814,8 +1814,8 @@ const RU_TRANSLATIONS=(function(){try{return JSON.parse(document.getElementById(
    return;
   }
   progress.style.width = "100%";
-  stopPlayback(`التدريب завершён: ${surah}:${surahStart()}–${endAyah}.`);
-  setStatus(`التدريب завершён: сура ${NAMES[surah-1]}, آيات ${surahStart()}–${endAyah}.`, "idle");
+  stopPlayback(`Тренировка завершена: ${surah}:${surahStart()}–${endAyah}.`);
+  setStatus(`Тренировка завершена: сура ${NAMES[surah-1]}, аяты ${surahStart()}–${endAyah}.`, "idle");
  }
 
  surahSelect.onchange = ()=>{setSurahRange();ayah=+startInput.value||1;endAyah=+endInput.value||ayah;saveCoach()};
@@ -1824,7 +1824,7 @@ const RU_TRANSLATIONS=(function(){try{return JSON.parse(document.getElementById(
  speedSelect.onchange = ()=>{audio.playbackRate=+speedSelect.value;saveCoach()};
  repeatSelect.onchange = saveCoach;
  audio.addEventListener("loadstart",()=>{if(running)setStatus(`Загрузка аята ${surah}:${ayah}…`, "loading")});
- audio.addEventListener("playing",()=>{if(running)setStatus(`تلاوة ${readerName} — آية ${surah}:${ayah}, повтор ${repeatIndex+1}/${+repeatSelect.value}`, "playing")});
+ audio.addEventListener("playing",()=>{if(running)setStatus(`Чтец: ${readerName} — аят ${surah}:${ayah}, повтор ${repeatIndex+1}/${+repeatSelect.value}`, "playing")});
  audio.addEventListener("waiting",()=>{if(running)setStatus("Буферизация записи…", "loading")});
  audio.addEventListener("ended",advanceAyah);
  audio.addEventListener("error",()=>{
@@ -1833,7 +1833,7 @@ const RU_TRANSLATIONS=(function(){try{return JSON.parse(document.getElementById(
    fallbackAttempt=true;
    audio.src=audioUrl(64);
    audio.load();
-   audio.play().catch(()=>setStatus("Запись недоступна. Проверьте сеть или выберите другого чтеца.", "error"));
+   audio.play().catch(()=>setStatus("Запись недоступна. Проверьте подключение к интернету.", "error"));
   } else {
    running=false;
    clearHighlight();
