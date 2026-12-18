@@ -997,6 +997,19 @@ body.focus #barsHandle{
 <section id="quran" class="section"><div class="tafsir-notice" role="note" aria-label="Подсказка к тафсиру"><span class="tafsir-notice-icon">۞</span><strong>Подсказка</strong><span>Нажмите на номер аята, чтобы открыть его тафсир</span></div><div class="quran-layout">
 <aside class="card quran-sidebar" id="quranIndex"><div class="quran-sidebar-head"><button class="btn" id="indexClose">✕ Закрыть</button><h3 style="margin:0">Оглавление</h3><small class="muted">114 сур и 30 джузов</small><div class="indextabs"><button type="button" class="btn primary" id="tabSurahs" aria-pressed="true">Суры</button><button type="button" class="btn" id="tabJuz" aria-pressed="false">Джузы</button></div><div class="toolbar"><input id="surahSearch" placeholder="Поиск по названию или номеру суры…"></div></div><div class="surahlist" id="surahList"></div><div class="surahlist hidden" id="juzList"></div></aside>
 <div class="quran-content"><div class="card"><div class="quran-translation-source" role="note">Русский перевод Корана: Эльмир Кулиев. Перевод добавлен отдельно от арабского текста.</div><div class="readerhead"><div><h3 style="margin:0">Благородный Мусхаф</h3><small class="muted">Выберите суру в оглавлении или проведите по странице для перехода</small><small class="muted kbhint">Клавиатура: ← следующая страница · → предыдущая страница · ↑ ↓ прокрутка страницы вверх и вниз</small></div><div class="actions"><button class="btn" id="indexBtn" aria-controls="quranIndex" aria-expanded="false">☰ Оглавление</button><button class="btn" id="tajweedBtn">Упрощённая раскраска таджвида: выкл.</button><button class="btn" id="qMinus" aria-label="Уменьшить шрифт">А−</button><button class="btn" id="translationBtn" title="Перевод Эльмира Кулиева" onclick="toggleQuranTranslation()">Перевод: выкл.</button><button class="btn" id="qPlus" aria-label="Увеличить шрифт">А+</button><button class="btn" id="focusBtn">Режим чтения</button></div></div><div class="toolbar" style="margin-top:15px"><select id="surahSelect" aria-label="Выберите суру" style="flex:1"></select><button class="btn" id="bookmarkCurrent">☆ Сохранить место</button></div><div class="tjlegend hidden" id="tajweedLegend"><div><span class="k tj-madd">آ</span> мадд со знаком мадды</div><div><span class="k tj-maddt">ـٰ</span> естественный мадд с малой алифом</div><div><span class="k tj-ghunna">نّ</span> гунна: нун или мим с ташдидом</div><div><span class="k tj-qalqala">قْ</span> калькаля: буквы ق ط ب ج د с сукуном</div><div><span class="k tj-iqlab">نۢ</span> икляб: малый мим перед буквой ب</div><p>Упрощённая раскраска основана на знаках, написанных в Мусхафе; она не охватывает ихфа, идгам и подробные правила мадда и не заменяет обучения у учителя таджвида.</p></div></div>
+<div class="card coach-card" id="readingCoach">
+  <h3><span>معلم القراءة</span><small class="muted">محمود خليل الحصري</small></h3>
+  <div class="coach-controls">
+    <label>Сура<select id="coachSurah" aria-label="Сура для тренировки"></select></label>
+    <label>Начальная آية<input id="coachAyahStart" type="number" min="1" value="1" inputmode="numeric"></label>
+    <label>Конечная آية<input id="coachAyahEnd" type="number" min="1" value="1" inputmode="numeric"></label>
+    <label>Повтор آية<select id="coachRepeat" aria-label="Повтор каждой آية"><option value="1">Без повторения</option><option value="2">Повтор 2 раза</option><option value="3">Повтор 3 раза</option><option value="5">Повтор 5 раз</option></select></label>
+    <label>Скорость<select id="coachSpeed" aria-label="Скорость воспроизведения"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+  </div>
+  <div class="coach-actions"><button class="btn primary" id="coachPlay" type="button">▶ Начать тренировку</button><button class="btn" id="coachPause" type="button">Ⅱ Пауза</button><button class="btn" id="coachStop" type="button">■ Стоп</button></div>
+  <div class="coach-status" id="coachStatus" data-state="idle" role="status" aria-live="polite">Выберите диапазон аятов и нажмите «Начать».</div>
+  <div class="coach-progress" aria-hidden="true"><i id="coachProgress"></i></div>
+</div>
 <div class="card" id="pageCard"><div class="pageview" id="pageReader"></div><div class="pagebar"><div class="pagerow"><button class="btn" id="prevPage">→ Предыдущая</button><label class="pagecount">Страница <input id="pageNum" type="number" inputmode="numeric" min="1" max="604" value="1" class="field"> из 604</label><button class="btn" id="nextPage">Следующая ←</button></div><div class="dock"><button type="button" data-for="indexBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Оглавление</button><button type="button" data-for="bookmarkCurrent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Сохранить</button><button type="button" data-for="tajweedBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Таджвид</button><button type="button" data-for="qMinus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l6-14 6 14M6.5 14h7M17 8h5"/></svg>Меньше</button><button type="button" data-for="qPlus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l6-14 6 14M4.5 14h7M16 8h6M19 5v6"/></svg>Больше</button><button type="button" data-for="focusBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>Чтение</button></div></div><button class="btn primary" id="markPageRead">Я дочитал(а) эту страницу</button></div></div>
 </div></section>
 <section id="prayer" class="section"><div class="grid"><div class="card span-12"><h3>Время намаза</h3><div class="notice" id="locationNotice">По умолчанию указана Газа. Это только начальные координаты, а не ваше фактическое местоположение. Откройте «Местоположение и метод расчёта» и определите своё местоположение или введите координаты вручную.</div><div class="prayergrid" id="prayerCards"></div></div><div class="card span-12" id="adhanCard"><h3>Азан без интернета</h3>
@@ -1175,7 +1188,7 @@ let _TD=null;const TAFSIR_DATA=new Proxy({},{get(_,k){if(_TD===null){try{_TD=JSO
 function showTafsir(s,a){const t=TAFSIR_DATA[s+":"+a];if(!t)return;let modal=document.getElementById('tafsirModal');if(!modal){modal=document.createElement('div');modal.id='tafsirModal';modal.className='tafsir-modal hidden';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','tafsirModalTitle');modal.innerHTML='<div class="tafsir-backdrop" onclick="closeTafsir()"></div><section class="tafsir-sheet"><div class="tafsir-ornament" aria-hidden="true">۞</div><button class="tafsir-close" type="button" aria-label="Закрыть" onclick="closeTafsir()">×</button><div class="tafsir-kicker">Свет и размышление</div><h2 id="tafsirModalTitle">Тафсир аль-Муйассар</h2><div class="tafsir-ref" id="tafsirModalRef"></div><div class="tafsir-rule"><span>✦</span></div><p class="tafsir-body" id="tafsirModalText"></p><div class="tafsir-dua">О Аллах, научи нас тому, что принесёт нам пользу, и дай нам пользу от того, чему Ты нас научил</div></section>';document.body.appendChild(modal);modal.addEventListener('click',e=>{if(e.target===modal)closeTafsir()})}document.getElementById('tafsirModalRef').textContent='Сура '+NAMES[s-1]+' · аят '+ar(a);document.getElementById('tafsirModalText').textContent=t;modal.classList.remove('hidden');document.body.classList.add('tafsir-open');const close=modal.querySelector('.tafsir-close');if(close)close.focus()}
 function closeTafsir(){const modal=document.getElementById('tafsirModal');if(modal){modal.classList.add('hidden');document.body.classList.remove('tafsir-open')}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTafsir()});
-function pageHtml(p){let start=PAGES[p]-1,end=PAGES[p+1]-1;let html='';let first=AYAT[start];if(first){let [fs,fa]=first;html+=`<div class="page-meta" dir="rtl"><span class="page-juz">الجزء ${arI(juzForAyah(fs,fa))}</span><span class="page-surah">سورة ${NAMES_AR[fs-1]}</span></div>`}for(let i=start;i<end;i++){let [s,a,t]=AYAT[i];if(a===1){html+=`<h2>سورة ${NAMES_AR[s-1]}</h2>`;if(s!==1&&s!==9)html+='<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>'}const hasTafsir=!!TAFSIR_DATA[s+":"+a],mk=hasTafsir?`<button type="button" class="ayah-mk tafsir-trigger" aria-label="Тафсир аята ${a}" title="Тафсир" onclick="showTafsir(${s},${a})">${arI(a)}</button>`:`<span class="ayah-mk" role="img" aria-label="Аят ${a}">${arI(a)}</span>`,tx=displayQuranText(s,a,t),end=/(?:<span class="muqattaat">[^<]*<\/span>|[^ <>]+(?:<span class="waqf-mark"[^>]*>[^<]*<\/span>)*)$/;html+=(end.test(tx)?tx.replace(end,m=>`<span class="aya-end">${m}${mk}</span>` ):tx+mk)+(window.RU_TRANSLATION_ENABLED?`<div class="quran-translation">${ruTranslation(i)}</div>`:"")+' '+tafsirHtml(s,a)}return html+`<div class="page-foot"><b>${arI(p)}</b></div>`}
+function pageHtml(p){let start=PAGES[p]-1,end=PAGES[p+1]-1;let html='';let first=AYAT[start];if(first){let [fs,fa]=first;html+=`<div class="page-meta" dir="rtl"><span class="page-juz">الجزء ${arI(juzForAyah(fs,fa))}</span><span class="page-surah">سورة ${NAMES_AR[fs-1]}</span></div>`}for(let i=start;i<end;i++){let [s,a,t]=AYAT[i];if(a===1){html+=`<h2>سورة ${NAMES_AR[s-1]}</h2>`;if(s!==1&&s!==9)html+='<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>'}const hasTafsir=!!TAFSIR_DATA[s+":"+a],mk=hasTafsir?`<button type="button" class="ayah-mk tafsir-trigger" aria-label="Тафсир аята ${a}" title="Тафсир" onclick="showTafsir(${s},${a})">${arI(a)}</button>`:`<span class="ayah-mk" role="img" aria-label="Аят ${a}">${arI(a)}</span>`,tx=displayQuranText(s,a,t),end=/(?:<span class="muqattaat">[^<]*<\/span>|[^ <>]+(?:<span class="waqf-mark"[^>]*>[^<]*<\/span>)*)$/;let ayahHtml=end.test(tx)?tx.replace(end,m=>`<span class="aya-end">${m}${mk}</span>`):tx+mk;html+=`<span class="quran-ayah-unit" data-surah="${s}" data-ayah="${a}">${ayahHtml}</span>`+(window.RU_TRANSLATION_ENABLED?`<div class="quran-translation">${ruTranslation(i)}</div>`:"")+' '+tafsirHtml(s,a)}return html+`<div class="page-foot"><b>${arI(p)}</b></div>`}
 function markSurah(n){$('surahSelect').value=n;document.querySelectorAll('#surahList .surah').forEach(b=>b.classList.toggle('selected',+b.dataset.s===n))}
 function markJuz(p){const i=PAGES[p]-1,[s,a]=AYAT[i],j=juzForAyah(s,a);document.querySelectorAll('#juzList .surah').forEach(b=>b.classList.toggle('selected',+b.dataset.juz===j))}
 function showPage(p){p=Math.max(1,Math.min(604,Math.round(p)||1));state.lastPage=p;save();$('pageNum').value=p;$('pageReader').innerHTML=pageHtml(p);markJuz(p);$('prevPage').disabled=p===1;$('nextPage').disabled=p===604;let n=kbCurSurah();state.lastSurah=n;markSurah(n);if($('pageCard').getBoundingClientRect().top<0)$('pageCard').scrollIntoView({block:'start'})}
@@ -1675,6 +1688,187 @@ $('indexClose').onclick=$('indexShade').onclick=()=>set(false);
 ['surahList','juzList'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.closest('.surah'))set(false)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 const RU_TRANSLATIONS=(function(){try{return JSON.parse(document.getElementById("quran-ru-json").textContent)}catch(e){return []}})();window.RU_TRANSLATION_ENABLED=(localStorage.getItem("wird_ru_translation")==="1");function ruTranslation(i){let s=RU_TRANSLATIONS[i]||"";let d=document.createElement("div");d.innerHTML=s;let t=(d.textContent||d.innerText||"").replace(/<[^>]*>/g,"");return t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]||c)}function toggleQuranTranslation(){window.RU_TRANSLATION_ENABLED=!window.RU_TRANSLATION_ENABLED;try{localStorage.setItem("wird_ru_translation",window.RU_TRANSLATION_ENABLED?"1":"0")}catch(e){}const b=$("translationBtn");if(b){b.textContent=window.RU_TRANSLATION_ENABLED?"Перевод: вкл.":"Перевод: выкл.";b.classList.toggle("primary",window.RU_TRANSLATION_ENABLED)}let p=+(($("pageNum")&&$("pageNum").value)||1);if($("pageReader")){$("pageReader").innerHTML=pageHtml(p);if(typeof fitPage==="function")fitPage()}}(function(){const b=$("translationBtn");if(b){b.textContent=window.RU_TRANSLATION_ENABLED?"Перевод: вкл.":"Перевод: выкл.";b.classList.toggle("primary",window.RU_TRANSLATION_ENABLED)}})();showPage(state.lastPage||1);
+
+/* معلم القراءة: تشغيل حقيقي آية بآية من تسجيلات CDN عامة، من دون تحويل نص إلى صوت */
+(()=> {
+ const coach = $("readingCoach");
+ if (!coach) return;
+ const surahSelect = $("coachSurah");
+ const startInput = $("coachAyahStart");
+ const endInput = $("coachAyahEnd");
+ const readerIdentifier = "ar.husary";
+ const readerName = "محمود خليل الحصري";
+ const repeatSelect = $("coachRepeat");
+ const speedSelect = $("coachSpeed");
+ const status = $("coachStatus");
+ const progress = $("coachProgress");
+ const playButton = $("coachPlay");
+ const pauseButton = $("coachPause");
+ const stopButton = $("coachStop");
+ const audio = new Audio();
+ let running = false;
+ let fallbackAttempt = false;
+ let surah = +(state.coachSurah || 1);
+ let ayah = +(state.coachAyah || 1);
+ let endAyah = +(state.coachEnd || surahCounts[surah-1]);
+ let repeatIndex = 0;
+ surahSelect.innerHTML = NAMES.map((name,index)=>`<option value="${index+1}">${index+1}. ${name}</option>`).join("");
+ surahSelect.value = surah;
+ startInput.value = ayah;
+ endInput.value = endAyah;
+ if (repeatSelect) repeatSelect.value = String(state.coachRepeat || 1);
+ if (speedSelect) speedSelect.value = String(state.coachSpeed || 1);
+
+ function setStatus(text, mode) {
+  status.textContent = text;
+  status.dataset.state = mode || "idle";
+ }
+ function saveCoach() {
+  state.coachSurah = surah;
+  state.coachAyah = ayah;
+  state.coachEnd = endAyah;
+  state.coachReader = readerIdentifier;
+  state.coachRepeat = +repeatSelect.value;
+  state.coachSpeed = +speedSelect.value;
+  save();
+ }
+ function clearHighlight() {
+  document.querySelectorAll(".quran-ayah-unit.coach-active").forEach(el=>el.classList.remove("coach-active"));
+  document.querySelectorAll(".ayah-mk.coach-active").forEach(el=>el.classList.remove("coach-active"));
+ }
+ function highlightAyah() {
+  clearHighlight();
+  const unit = document.querySelector(`.quran-ayah-unit[data-surah="${surah}"][data-ayah="${ayah}"]`);
+  if (unit) {
+   unit.classList.add("coach-active");
+   unit.querySelector(".ayah-mk")?.classList.add("coach-active");
+   unit.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+ }
+ function globalAyahNumber(s,a) {
+  return firstIndex(s) + a;
+ }
+ function audioUrl(quality) {
+  const reader = readerIdentifier;
+  const globalNumber = globalAyahNumber(surah,ayah);
+  return `https://cdn.islamic.network/quran/audio/${quality}/${reader}/${globalNumber}.mp3`;
+ }
+ function updateProgress() {
+  const total = Math.max(1,endAyah-surahStart()+1);
+  const complete = ayah-surahStart();
+  progress.style.width = `${Math.round((complete/total)*100)}%`;
+ }
+ function surahStart() {
+  return Math.max(1,+(startInput.value)||1);
+ }
+ function setSurahRange() {
+  surah = +surahSelect.value;
+  const count = surahCounts[surah-1];
+  startInput.max = count;
+  endInput.max = count;
+  if (+startInput.value < 1 || +startInput.value > count) startInput.value = 1;
+  if (+endInput.value < 1 || +endInput.value > count) endInput.value = count;
+  if (+endInput.value < +startInput.value) endInput.value = startInput.value;
+ }
+ function stopPlayback(message) {
+  running = false;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+  clearHighlight();
+  progress.style.width = "0";
+  setStatus(message || "التدريب متوقف.", "idle");
+  pauseButton.textContent = "Ⅱ Пауза";
+ }
+ function loadAndPlay() {
+  if (!running) return;
+  const count = surahCounts[surah-1];
+  ayah = Math.min(count,Math.max(1,ayah));
+  endAyah = Math.min(count,Math.max(ayah,endAyah));
+  saveCoach();
+  const page = pageForAyahIndex(firstIndex(surah)+ayah-1);
+  if (+$("pageNum").value !== page) showPage(page);
+  highlightAyah();
+  fallbackAttempt = false;
+  audio.src = audioUrl(128);
+  audio.playbackRate = +speedSelect.value;
+  audio.load();
+  setStatus(`Загрузка аята ${surah}:${ayah} — ${readerName}`, "loading");
+  updateProgress();
+  const playRequest = audio.play();
+  if (playRequest && playRequest.catch) {
+   playRequest.catch(()=>setStatus("Не удалось запустить запись. Проверьте разрешение звука или подключение.", "error"));
+  }
+ }
+ function advanceAyah() {
+  if (!running) return;
+  if (repeatIndex + 1 < +repeatSelect.value) {
+   repeatIndex++;
+   loadAndPlay();
+   return;
+  }
+  repeatIndex = 0;
+  if (ayah < endAyah) {
+   ayah++;
+   loadAndPlay();
+   return;
+  }
+  progress.style.width = "100%";
+  stopPlayback(`التدريب завершён: ${surah}:${surahStart()}–${endAyah}.`);
+  setStatus(`التدريب завершён: сура ${NAMES[surah-1]}, آيات ${surahStart()}–${endAyah}.`, "idle");
+ }
+
+ surahSelect.onchange = ()=>{setSurahRange();ayah=+startInput.value||1;endAyah=+endInput.value||ayah;saveCoach()};
+ startInput.onchange = ()=>{startInput.value=Math.max(1,Math.min(surahCounts[surah-1],+startInput.value||1));if(+endInput.value<+startInput.value)endInput.value=startInput.value;ayah=+startInput.value;endAyah=+endInput.value;saveCoach()};
+ endInput.onchange = ()=>{endInput.value=Math.max(+startInput.value,Math.min(surahCounts[surah-1],+endInput.value||+startInput.value));endAyah=+endInput.value;saveCoach()};
+ speedSelect.onchange = ()=>{audio.playbackRate=+speedSelect.value;saveCoach()};
+ repeatSelect.onchange = saveCoach;
+ audio.addEventListener("loadstart",()=>{if(running)setStatus(`Загрузка аята ${surah}:${ayah}…`, "loading")});
+ audio.addEventListener("playing",()=>{if(running)setStatus(`تلاوة ${readerName} — آية ${surah}:${ayah}, повтор ${repeatIndex+1}/${+repeatSelect.value}`, "playing")});
+ audio.addEventListener("waiting",()=>{if(running)setStatus("Буферизация записи…", "loading")});
+ audio.addEventListener("ended",advanceAyah);
+ audio.addEventListener("error",()=>{
+  if (!running) return;
+  if (!fallbackAttempt) {
+   fallbackAttempt=true;
+   audio.src=audioUrl(64);
+   audio.load();
+   audio.play().catch(()=>setStatus("Запись недоступна. Проверьте сеть или выберите другого чтеца.", "error"));
+  } else {
+   running=false;
+   clearHighlight();
+   progress.style.width="0";
+   setStatus("Ошибка загрузки записи. Текст Корана и интерфейс чтения остаются доступными.", "error");
+  }
+ });
+
+ playButton.onclick = ()=>{
+  if (audio.paused && running) {
+   audio.play().catch(()=>setStatus("Не удалось возобновить запись.", "error"));
+   return;
+  }
+  surah=+surahSelect.value;
+  ayah=+startInput.value||1;
+  endAyah=+endInput.value||ayah;
+  if (endAyah<ayah) endAyah=ayah;
+  repeatIndex=0;
+  running=true;
+  loadAndPlay();
+ };
+ pauseButton.onclick = ()=>{
+  if (!running) return;
+  if (audio.paused) {
+   audio.play().catch(()=>setStatus("Не удалось возобновить запись.", "error"));
+  } else {
+   audio.pause();
+   setStatus(`Пауза на аяте ${surah}:${ayah}.`, "idle");
+   pauseButton.textContent="▶ Продолжить";
+  }
+ };
+ audio.addEventListener("play",()=>{pauseButton.textContent="Ⅱ Пауза"});
+ stopButton.onclick = ()=>stopPlayback();
+ setSurahRange();
+})();
 setTimeout(function(){const about=document.getElementById("aboutBox");if(about&&!about.querySelector("[data-translation-source]"))about.insertAdjacentHTML("beforeend",'<h3 data-translation-source="1">Русский перевод Корана</h3><p>Русский перевод основан на переводе Эльмира Кулиева (Quran.com, resource 45). Перевод расположен отдельно от арабского текста и включается кнопкой «Перевод: вкл.» в разделе «Священный Коран».</p>')},300);
 
 /* أيقونات الشريط السفلي تشغّل نفس الأزرار الأصلية */
@@ -2146,6 +2340,24 @@ body.focus #pageReader .quran-translation{font-size:var(--trfs,13px)!important;m
 body.focus #focusZoomIn,body.focus #focusZoomOut{visibility:visible;display:grid;position:fixed;z-index:9003;top:calc(env(safe-area-inset-top,0px) + 5px);width:34px;height:34px;padding:0;place-items:center;border-radius:50%;border:1px solid #d7b76d;background:#1d5b4b;color:#fff;font-size:13px;font-weight:700;opacity:.85}
 body.focus #focusZoomOut{left:56px}body.focus #focusZoomIn{left:98px}
 #focusZoomIn,#focusZoomOut{display:none}
+</style>
+<style id="quran-coach-styles">
+.coach-card{border-color:#d6bd7e!important;background:linear-gradient(135deg,var(--panel),var(--soft));direction:rtl}
+.coach-card h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coach-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.coach-controls label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.coach-controls select,.coach-controls input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px}
+.coach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.coach-status{min-height:22px;margin-top:8px;font-size:13px;color:var(--muted)}
+.coach-status[data-state="loading"]{color:#9a7440}
+.coach-status[data-state="error"]{color:#a53d32}
+.coach-status[data-state="playing"]{color:var(--green2)}
+.coach-progress{height:7px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:8px}
+.coach-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width:.25s}
+.quran-ayah-unit{border-radius:8px;transition:background .18s,color .18s}
+.quran-ayah-unit.coach-active{background:#d5b87555;box-shadow:0 0 0 5px #d5b87555}
+.ayah-mk.coach-active{background:var(--gold)!important;color:#1b2b24!important;border-color:#1b2b24!important}
+@media(max-width:760px){.coach-controls{grid-template-columns:1fr 1fr}.coach-controls label:first-child{grid-column:span 2}}
 </style>
 <button class="btn" id="focusZoomOut" aria-label="Уменьшить шрифт">А−</button><button class="btn" id="focusZoomIn" aria-label="Увеличить шрифт">А+</button>
 <script id="reading-fix-js">document.getElementById('focusZoomIn').onclick=()=>document.getElementById('qPlus').click();document.getElementById('focusZoomOut').onclick=()=>document.getElementById('qMinus').click();</script>
