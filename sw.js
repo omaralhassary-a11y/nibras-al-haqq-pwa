@@ -1,5 +1,13 @@
-const CACHE = "nibras-pwa-v6";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE = "nibras-pwa-v7";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./landing.html",
+  "./pwa.js",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -17,16 +25,35 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+  const request = event.request;
+  const isNavigation = request.mode === "navigate";
+
+  if (isNavigation) {
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE).then(cache => cache.put("./index.html", copy));
         }
         return response;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+      return fetch(request).then(response => {
+        if (response.ok && new URL(request.url).origin === self.location.origin) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(request, copy));
+        }
+        return response;
+      }).catch(() => {
+        if (request.destination === "image") return new Response("", { status: 404 });
+        return caches.match("./index.html");
+      });
     })
   );
 });

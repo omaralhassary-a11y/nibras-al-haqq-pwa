@@ -1005,7 +1005,7 @@ body.focus #barsHandle{
 <div class="adh-pr" id="adhPrayers"></div>
 <label class="adh-row">Громкость <input type="range" id="adhVol" min="0.1" max="1" step="0.05" style="flex:1"></label>
 <div class="actions"><button class="btn primary" id="adhTest">▶ Проверить азан</button><button class="btn" id="adhTestF">▶ Азан Фаджра</button><button class="btn" id="adhStop">■ Стоп</button><button class="btn" id="adhNotif">Включить уведомления</button></div>
-</div><details class="card span-12"><summary>Местоположение и метод расчёта</summary><div class="notice">Определите местоположение один раз или введите город и координаты. Время приблизительное и может отличаться на несколько минут от календаря местной мечети; выберите метод расчёта, подходящий для вашей страны. В городах севернее 48° с. ш. фаджр и иша определяются по седьмой части ночи, если сумерки отсутствуют или слишком длинные.</div><div class="toolbar"><label>Город <input id="cityName" class="field" value="Газа" placeholder="Название города"></label><label>Широта <input id="latitude" class="field" type="number" step="0.0001" value="31.5017"></label><label>Долгота <input id="longitude" class="field" type="number" step="0.0001" value="34.4668"></label><label>Разница с UTC <input id="tzOffset" class="field" type="number" step="0.5" min="-12" max="14" placeholder="Автоматически (ваше устройство)" style="width:150px"></label><button class="btn primary" id="saveLocation">Сохранить местоположение и расчёт</button><button class="btn" id="locateBtn">⌖ Определить моё местоположение</button></div><div class="toolbar"><label>Метод расчёта <select id="calcMethod" class="field"><option value="MWL">Всемирная исламская лига (18° / 17°)</option><option value="Egypt">Египетское управление (19.5° / 17.5°)</option><option value="Karachi">Университет исламских наук в Карачи (18° / 18°)</option><option value="UmmAlQura">Умм аль-Кура (18.5° / 90 мин. до иши)</option><option value="Gulf">Календарь Персидского залива (19.5° / 90 мин. до иши)</option><option value="ISNA">ISNA (15° / 15°)</option></select></label><label>Аср <select id="asrMethod" class="field"><option value="1">Шафиитский / маликитский / ханбалитский</option><option value="2">Ханафитский</option></select></label><label>Дата <input id="datePick" class="field" type="date"></label><button class="btn" id="enableAlerts">Включить напоминание, пока страница открыта</button></div><div class="notice"><strong>Ручная корректировка времени (минуты)</strong><div class="toolbar" style="margin:8px 0 0"><label>Фаджр <input class="field" id="offsetFajr" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Зухр <input class="field" id="offsetDhuhr" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Аср <input class="field" id="offsetAsr" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Магриб <input class="field" id="offsetMaghrib" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Иша <input class="field" id="offsetIsha" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label></div><small>Положительное значение добавляет минуты, отрицательное — вычитает. Изменения применяются после нажатия «Сохранить местоположение и расчёт».</small></div><div id="alertStatus" class="muted"></div></details><details class="card span-12"><summary>Расписание на месяц</summary><div class="tablewrap"><table><thead><tr><th>Дата</th><th>Фаджр</th><th>Восход</th><th>Зухр</th><th>Аср</th><th>Магриб</th><th>Иша</th></tr></thead><tbody id="prayerTable"></tbody></table></details></div></section>
+</div><details class="card span-12"><summary>Местоположение и метод расчёта</summary><div class="notice">Определите местоположение один раз или введите город и координаты. Время приблизительное и может отличаться на несколько минут от календаря местной мечети; выберите метод расчёта, подходящий для вашей страны. В городах севернее 48° с. ш. фаджр и иша определяются по седьмой части ночи, если сумерки отсутствуют или слишком длинные.</div><div class="toolbar"><label>Город <input id="cityName" class="field" value="Газа" placeholder="Название города"></label><label>Широта <input id="latitude" class="field" type="number" step="0.0001" value="31.5017"></label><label>Долгота <input id="longitude" class="field" type="number" step="0.0001" value="34.4668"></label><label>Разница с UTC <input id="tzOffset" class="field" type="number" step="0.5" min="-12" max="14" placeholder="Автоматически (ваше устройство)" style="width:150px"></label><button class="btn primary" id="saveLocation">Сохранить местоположение и расчёт</button><button class="btn" id="locateBtn">⌖ Определить моё местоположение</button></div><div class="toolbar"><label>Метод расчёта <select id="calcMethod" class="field"><option value="MWL">Всемирная исламская лига (18° / 17°)</option><option value="Egypt">Египетское управление (19.5° / 17.5°)</option><option value="Karachi">Университет исламских наук в Карачи (18° / 18°)</option><option value="UmmAlQura">Умм аль-Кура (18.5° / 90 мин. до иши)</option><option value="Gulf">Календарь Персидского залива (19.5° / 90 мин. до иши)</option><option value="ISNA">ISNA (15° / 15°)</option></select></label><label>Аср <select id="asrMethod" class="field"><option value="1">Шафиитский / маликитский / ханбалитский</option><option value="2">Ханафитский</option></select></label><label>Дата <input id="datePick" class="field" type="date"></label><button class="btn" id="enableAlerts">Включить напоминание, пока страница открыта</button></div><div class="notice"><strong>Ручная корректировка времени (минуты)</strong><div class="toolbar" style="margin:8px 0 0"><label>Фаджр <input class="field" id="offsetFajr" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Зухр <input class="field" id="offsetDhuhr" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Аср <input class="field" id="offsetAsr" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Магриб <input class="field" id="offsetMaghrib" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label><label>Иша <input class="field" id="offsetIsha" type="number" min="-30" max="30" step="1" value="0" style="width:82px"></label></div><small>Положительное значение добавляет минуты, отрицательное — вычитает. Изменения применяются после нажатия «Сохранить местоположение и расчёт».</small></div><div id="alertStatus" class="muted"></div></details><details class="card span-12"><summary>Расписание на месяц</summary><div class="tablewrap"><table><thead><tr><th>Дата</th><th>Фаджр</th><th>Восход</th><th>Зухр</th><th>Аср</th><th>Магриб</th><th>Иша</th></tr></thead><tbody id="prayerTable"></tbody></table></div></details></div></section>
 <section id="stories" class="section"><div class="grid">
 <div class="card span-12" id="storiesList"></div>
 <div class="card span-12 hidden" id="storyView"></div>
@@ -1211,8 +1211,20 @@ function togglePrayer(n,v){
  save();renderChecks();
  $('prayerDoneCount').textContent=ar((state.prayers[d]||[]).length)+' / 5';
 }
-let alertOn=false,alerted={},audioCtx=null;$('enableAlerts').onclick=async()=>{alertOn=true;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume()}catch(e){};if('Notification'in window){let p=await Notification.requestPermission();$('alertStatus').textContent=p==='granted'?'Уведомления разрешены; они работают, пока страница открыта.': 'Напоминание на странице работает, но системные уведомления не включены.'}else $('alertStatus').textContent='Этот браузер не поддерживает системные уведомления; напоминание появится на странице.';toast('Отслеживание времени намаза включено, пока страница открыта')};
-function beep(){try{if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=740;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.7);o.start();o.stop(audioCtx.currentTime+.72)}catch(e){}}function checkAlerts(late){if(!alertOn)return;let r=prayerDisplay();if(!r)return;let m=nowMins();[['Фаджр',r[1]],['Зухр',r[3]],['Аср',r[4]],['Магриб',r[5]],['Иша',r[6]]].forEach(([n,t])=>{let k=todayKey()+n;if((m===timeMins(t)||(late&&m>timeMins(t)&&m-timeMins(t)<=5))&&!alerted[k]){alerted[k]=1;if(!(window.__adhanHandles&&window.__adhanHandles(n)))beep();toast('Наступило время намаза '+n);if('Notification'in window&&Notification.permission==='granted')new Notification('Нибрас аль-Хакк — напоминание о намазе',{body:'Наступило время намаза '+n});}})}setInterval(()=>{let n=nextPrayerInfo();if(n)$('countdown').textContent=`Осталось примерно ${Math.floor(n.diff/60)} ч. ${n.diff%60} мин.`;checkAlerts()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts(true)});
+let alertOn=false,alerted={},audioCtx=null;
+function showNibrasNotification(title,body,tag){
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+ try{
+  const options={body:body,tag:tag||'nibras-reminder',renotify:false,silent:false};
+  if(typeof ServiceWorkerRegistration!=='undefined'&&navigator.serviceWorker&&navigator.serviceWorker.controller){
+   navigator.serviceWorker.ready.then(registration=>registration.showNotification(title,options)).catch(()=>new Notification(title,options));
+  }else{
+   new Notification(title,options);
+  }
+ }catch(e){}
+}
+$('enableAlerts').onclick=async()=>{alertOn=true;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume()}catch(e){};if('Notification'in window){let p=await Notification.requestPermission();$('alertStatus').textContent=p==='granted'?'Уведомления разрешены; они работают, пока страница открыта.': 'Напоминание на странице работает, но системные уведомления не включены.'}else $('alertStatus').textContent='Этот браузер не поддерживает системные уведомления; напоминание появится на странице.';toast('Отслеживание времени намаза включено, пока страница открыта')};
+function beep(){try{if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=740;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.7);o.start();o.stop(audioCtx.currentTime+.72)}catch(e){}}function checkAlerts(late){if(!alertOn)return;let r=prayerDisplay();if(!r)return;let m=nowMins();[['Фаджр',r[1]],['Зухр',r[3]],['Аср',r[4]],['Магриб',r[5]],['Иша',r[6]]].forEach(([n,t])=>{let k=todayKey()+n;if((m===timeMins(t)||(late&&m>timeMins(t)&&m-timeMins(t)<=5))&&!alerted[k]){alerted[k]=1;if(!(window.__adhanHandles&&window.__adhanHandles(n)))beep();toast('Наступило время намаза '+n);showNibrasNotification('Нибрас аль-Хакк — напоминание о намазе','Наступило время намаза '+n,'nibras-prayer-'+k);}})}setInterval(()=>{let n=nextPrayerInfo();if(n)$('countdown').textContent=`Осталось примерно ${Math.floor(n.diff/60)} ч. ${n.diff%60} мин.`;checkAlerts()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts(true)});
 function qiblaBearing(){let {lat,lon}=currentCoords(),kLat=21.4225*Math.PI/180,kLon=39.8262*Math.PI/180,p=lat*Math.PI/180,l=lon*Math.PI/180;let y=Math.sin(kLon-l),x=Math.cos(p)*Math.tan(kLat)-Math.sin(p)*Math.cos(kLon-l);return (Math.atan2(y,x)*180/Math.PI+360)%360}function renderQibla(){let b=qiblaBearing();$('qiblaDegree').textContent=ar(Math.round(b))+'°';$('qiblaDirection').textContent='Направление: '+ar(Math.round(b))+' градусов от севера по часовой стрелке';$('qiblaNeedle').style.transform=`rotate(${b}deg)`} $('qiblaCalc').onclick=()=>{renderQibla();toast('Направление киблы рассчитано')};let compassActive=false;$('compassStart').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){let p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw new Error('permission')}window.addEventListener('deviceorientation',e=>{if(!compassActive||e.alpha===null)return;let heading=360-e.alpha,b=qiblaBearing();$('qiblaNeedle').style.transform=`rotate(${b-heading}deg)`;$('compassStatus').textContent='Живой компас работает; медленно двигайте устройство подальше от металлических предметов.'});compassActive=true;$('compassStatus').textContent='Компас включён. Может потребоваться HTTPS и устройство с датчиком ориентации.';toast('Компас включён')}catch(e){$('compassStatus').textContent='Не удалось включить компас в этом браузере, либо разрешение не предоставлено. Используйте рассчитанный угол.';toast('Компас недоступен; рассчитанное направление показано')}};
 const PRAYERS=['Фаджр','Зухр','Аср','Магриб','Иша'];
 const TRACKED=[['morning','Утренние азкары'],['evening','Вечерние азкары'],['sleep','Азкары перед сном']];
@@ -2657,16 +2669,38 @@ function srcFor(kind){
 function refreshHave(){status();return Promise.resolve()}
 /* ---- player ---- */
 var au=new Audio();au.preload='auto';var unlocked=false,playing=false;
+function stopDhikrVoice(){
+ try{
+  if(window.speechSynthesis&&typeof window.speechSynthesis.cancel==='function')window.speechSynthesis.cancel();
+ }catch(e){}
+ try{
+  if(typeof window.__nibrasStopDhikrVoice==='function')window.__nibrasStopDhikrVoice();
+ }catch(e){}
+}
+function stopOtherAudio(){
+ document.querySelectorAll('audio').forEach(function(a){if(a!==au&&!a.paused){try{a.pause();a.currentTime=0}catch(e){}}});
+}
 var bar=document.createElement('div');bar.id='adhanBar';bar.hidden=true;bar.innerHTML='<span id="adhanBarTxt"></span><button type="button" id="adhanBarStop">Остановить</button>';document.body.appendChild(bar);
 function showBar(t){$('adhanBarTxt').textContent=t;bar.hidden=false}
 function stop(){try{au.pause();au.currentTime=0}catch(e){}playing=false;bar.hidden=true}
 au.addEventListener('ended',function(){playing=false;bar.hidden=true});
+document.addEventListener('play',function(event){
+ if(playing&&event.target!==au&&typeof event.target.pause==='function'){
+  try{event.target.pause();event.target.currentTime=0}catch(e){}
+ }
+},true);
+window.__nibrasBeginDhikrVoice=function(){
+ if(playing){toast('Азан проигрывается; голосовой зикр начнётся после азана');return false}
+ return true;
+};
 var SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function unlock(){if(unlocked||playing)return;try{au.muted=true;au.src=SIL;var p=au.play();if(p&&p.then)p.then(function(){if(!playing){au.pause()}au.muted=false;unlocked=true;status()}).catch(function(){au.muted=false});}catch(e){}}
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){if(!unlocked&&!playing)unlock()},{passive:true})});
 function play(kind,label){
  return srcFor(kind).then(function(u){
   if(!u){toast('Файл азана недоступен');return false}
+  stopDhikrVoice();
+  stopOtherAudio();
   stop();au.muted=false;au.src=u;au.volume=cfg.vol;
   return au.play().then(function(){playing=true;unlocked=true;showBar('Азан — '+label);status();return true}).catch(function(){toast('Коснитесь экрана один раз, чтобы браузер разрешил звук азана');return false})})}
 /* ---- ui ---- */
@@ -2700,7 +2734,7 @@ function tick(){
  L.forEach(function(x){var n=x[0],t=x[1];if(!cfg.p[n]||!t)return;var dt=m-timeMins(t),k=todayKey()+n;
   if(dt>=0&&dt<=2&&!mem[k]&&!d[k]){mem[k]=1;mark(k);
    play(n==='Фаджр'?'fajr':'normal',n);toast('Наступило время намаза '+n);
-   if(cfg.notif&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Нибрас аль-Хакк',{body:'Наступило время намаза '+n})}catch(e){}}}})}
+   if(cfg.notif){showNibrasNotification('Нибрас аль-Хакк','Наступило время намаза '+n,'nibras-prayer-'+k)}}})}
 window.__adhan={play:play,stop:stop,src:srcFor};window.__adhanHandles=function(n){return cfg.on&&cfg.p[n]&&hasAudio('normal')};
 build();setInterval(tick,5000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});setTimeout(tick,1500);
 })();
@@ -2719,15 +2753,15 @@ build();setInterval(tick,5000);document.addEventListener('visibilitychange',func
 #adhanBar button{background:#fff;color:#123c33;border:0;border-radius:10px;padding:7px 14px;font-weight:600}
 </style>
 <style id="nibras-native-reminder">
-#nibrasReminderScreen{position:fixed!important;top:calc(max(56px,env(safe-area-inset-top)) + 8px)!important;left:10px!important;right:10px!important;bottom:auto!important;z-index:2147483647!important;display:block!important;padding:0!important;color:#fff;direction:ltr;text-align:left;font-family:Tahoma,"Segoe UI",sans-serif}
+#nibrasReminderScreen{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))!important;color:#fff;direction:ltr;text-align:center;font-family:Tahoma,"Segoe UI",sans-serif;background:rgba(7,24,20,.88)!important;backdrop-filter:blur(10px)}
 #nibrasReminderScreen[hidden]{display:none!important}
-.nibras-reminder-card{width:100%;max-width:none;padding:10px 12px;border:1px solid #d7b76d;border-radius:14px;background:linear-gradient(160deg,#173e34,#0e3028);box-shadow:0 10px 28px #07181488,inset 0 1px 0 #ffffff22}
+.nibras-reminder-card{width:min(520px,100%);max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 36px);overflow:auto;padding:24px 18px;border:1px solid #d7b76d;border-radius:20px;background:linear-gradient(160deg,#173e34,#0e3028);box-shadow:0 16px 48px #071814aa,inset 0 1px 0 #ffffff22}
 .nibras-reminder-seal{display:none}
-.nibras-reminder-title{margin:0;font-size:16px;line-height:1.35;color:#f3df9f}
-.nibras-reminder-body{margin:2px 0 6px;font-size:13px;line-height:1.45;color:#edf5f1}
-.nibras-reminder-time{display:inline-block;margin-bottom:12px;padding:6px 14px;border:1px solid #d6b76d;border-radius:999px;color:#e6ca86;font-size:14px}
-.nibras-reminder-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
-.nibras-reminder-actions button{min-width:88px;border:1px solid #d7b76d;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700}
+.nibras-reminder-title{margin:8px 0 6px;font-size:22px;line-height:1.35;color:#f3df9f}
+.nibras-reminder-body{margin:6px 0 14px;font-size:16px;line-height:1.55;color:#edf5f1}
+.nibras-reminder-time{display:inline-block;margin-bottom:4px;padding:8px 16px;border:1px solid #d6b76d;border-radius:999px;color:#e6ca86;font-size:15px}
+.nibras-reminder-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.nibras-reminder-actions button{min-width:110px;border:1px solid #d7b76d;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700}
 .nibras-reminder-close{background:#f1d98a;color:#15372f}
 .nibras-reminder-open{background:#ffffff12;color:#fff}
 </style>
@@ -2735,6 +2769,9 @@ build();setInterval(tick,5000);document.addEventListener('visibilitychange',func
 function showNativeReminder(kind,title,body){
  let old=document.getElementById('nibrasReminderScreen');if(old)old.remove();
  const screen=document.createElement('div');screen.id='nibrasReminderScreen';
+ screen.setAttribute('role','dialog');
+ screen.setAttribute('aria-modal','true');
+ screen.setAttribute('aria-label',title||'Напоминание Нибрас аль-Хакк');
  const isPrayer=kind==='prayer';
  const now=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date());
  screen.innerHTML='<div class="nibras-reminder-card"><div class="nibras-reminder-seal" aria-hidden="true">۞</div><div class="nibras-reminder-time">'+(isPrayer?now:'Нибрас аль-Хакк')+'</div><h1 class="nibras-reminder-title">'+(title||'Нибрас аль-Хакк')+'</h1><p class="nibras-reminder-body">'+(body||'')+'</p><div class="nibras-reminder-actions"><button type="button" class="nibras-reminder-close">Закрыть</button><button type="button" class="nibras-reminder-stop">Остановить азан</button><button type="button" class="nibras-reminder-open">'+(isPrayer?'Открыть':'Прочитать')+'</button></div></div>';
