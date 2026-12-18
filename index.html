@@ -1192,6 +1192,31 @@ function showTafsir(s,a){const t=TAFSIR_DATA[s+":"+a];if(!t)return;let modal=doc
 function closeTafsir(){const modal=document.getElementById('tafsirModal');if(modal){modal.classList.add('hidden');document.body.classList.remove('tafsir-open')}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTafsir()});
 function pageHtml(p){let start=PAGES[p]-1,end=PAGES[p+1]-1;let html='';let first=AYAT[start];if(first){let [fs,fa]=first;html+=`<div class="page-meta" dir="rtl"><span class="page-juz">الجزء ${arI(juzForAyah(fs,fa))}</span><span class="page-surah">سورة ${NAMES_AR[fs-1]}</span></div>`}for(let i=start;i<end;i++){let [s,a,t]=AYAT[i];if(a===1){html+=`<h2>سورة ${NAMES_AR[s-1]}</h2>`;if(s!==1&&s!==9)html+='<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>'}const hasTafsir=!!TAFSIR_DATA[s+":"+a],mk=hasTafsir?`<button type="button" class="ayah-mk tafsir-trigger" aria-label="Тафсир аята ${a}" title="Тафсир" onclick="showTafsir(${s},${a})">${arI(a)}</button>`:`<span class="ayah-mk" role="img" aria-label="Аят ${a}">${arI(a)}</span>`,tx=displayQuranText(s,a,t),end=/(?:<span class="muqattaat">[^<]*<\/span>|[^ <>]+(?:<span class="waqf-mark"[^>]*>[^<]*<\/span>)*)$/;let ayahHtml=end.test(tx)?tx.replace(end,m=>`<span class="aya-end">${m}${mk}</span>`):tx+mk;html+=`<span class="quran-ayah-unit" data-surah="${s}" data-ayah="${a}">${ayahHtml}</span>`+(window.RU_TRANSLATION_ENABLED?`<div class="quran-translation">${ruTranslation(i)}</div>`:"")+(window.RU_PRONUNCIATION_ENABLED?`<div class="quran-pronunciation" dir="ltr" lang="ru" aria-label="Произношение аята русскими буквами">${ruQuranPronunciation(t,s,a)}</div>`:"")+' '+tafsirHtml(s,a)}return html+`<div class="page-foot"><b>${arI(p)}</b></div>`}
+function highlightArabicPronunciation(html){
+ const chars='حعغصضطظقثذخءهة';
+ const root=document.createElement('div');
+ root.innerHTML=html;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{
+  if(!node.nodeValue||![...node.nodeValue].some(c=>chars.includes(c)))return;
+  const frag=document.createDocumentFragment();
+  [...node.nodeValue].forEach(c=>{
+   if(chars.includes(c)){
+    const mark=document.createElement('span');
+    mark.className='arabic-no-russian-equivalent';
+    mark.textContent=c;
+    mark.title='Эта арабская буква произносится по-арабски; точного русского эквивалента нет.';
+    mark.setAttribute('aria-label','Арабская буква, произносится по-арабски');
+    frag.appendChild(mark);
+   }else frag.appendChild(document.createTextNode(c));
+  });
+  node.parentNode.replaceChild(frag,node);
+ });
+ return root.innerHTML;
+}
+function pageHtml(p){let start=PAGES[p]-1,end=PAGES[p+1]-1;let html='';let first=AYAT[start];if(first){let [fs,fa]=first;html+=`<div class="page-meta" dir="rtl"><span class="page-juz">الجزء ${arI(juzForAyah(fs,fa))}</span><span class="page-surah">سورة ${NAMES_AR[fs-1]}</span></div>`}for(let i=start;i<end;i++){let [s,a,t]=AYAT[i];if(a===1){html+=`<h2>سورة ${NAMES_AR[s-1]}</h2>`;if(s!==1&&s!==9)html+='<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>'}const hasTafsir=!!TAFSIR_DATA[s+":"+a],mk=hasTafsir?`<button type="button" class="ayah-mk tafsir-trigger" aria-label="Тафсир аята ${a}" title="Тафсир" onclick="showTafsir(${s},${a})">${arI(a)}</button>`:`<span class="ayah-mk" role="img" aria-label="Аят ${a}">${arI(a)}</span>`,tx=displayQuranText(s,a,t),end=/(?:<span class="muqattaat">[^<]*<\/span>|[^ <>]+(?:<span class="waqf-mark"[^>]*>[^<]*<\/span>)*)$/;let ayahHtml=end.test(tx)?tx.replace(end,m=>`<span class="aya-end">${m}${mk}</span>`):tx+mk;if(window.RU_PRONUNCIATION_ENABLED)ayahHtml=highlightArabicPronunciation(ayahHtml);let phoneticsNotice=window.RU_PRONUNCIATION_ENABLED&&/[حعغصضطظقثذخءهة]/.test(t)?`<div class="arabic-phonetics-notice" dir="ltr" lang="ru">Русский эквивалента нет: выделенные арабские буквы нужно произносить по-арабски, слушая чтение шейха аль-Хусари.</div>`:'';html+=phoneticsNotice+`<span class="quran-ayah-unit" data-surah="${s}" data-ayah="${a}">${ayahHtml}</span>`+(window.RU_TRANSLATION_ENABLED?`<div class="quran-translation">${ruTranslation(i)}</div>`:"")+(window.RU_PRONUNCIATION_ENABLED?`<div class="quran-pronunciation" dir="ltr" lang="ru" aria-label="Произношение аята русскими буквами">${ruQuranPronunciation(t,s,a)}</div>`:"")+' '+tafsirHtml(s,a)}return html+`<div class="page-foot"><b>${arI(p)}</b></div>`}
 function markSurah(n){$('surahSelect').value=n;document.querySelectorAll('#surahList .surah').forEach(b=>b.classList.toggle('selected',+b.dataset.s===n))}
 function markJuz(p){const i=PAGES[p]-1,[s,a]=AYAT[i],j=juzForAyah(s,a);document.querySelectorAll('#juzList .surah').forEach(b=>b.classList.toggle('selected',+b.dataset.juz===j))}
 function showPage(p){p=Math.max(1,Math.min(604,Math.round(p)||1));state.lastPage=p;save();$('pageNum').value=p;$('pageReader').innerHTML=pageHtml(p);markJuz(p);$('prevPage').disabled=p===1;$('nextPage').disabled=p===604;let n=kbCurSurah();state.lastSurah=n;markSurah(n);if($('pageCard').getBoundingClientRect().top<0)$('pageCard').scrollIntoView({block:'start'})}
@@ -3199,6 +3224,8 @@ function showNativeReminder(kind,title,body){
 .coach-pronunciation{margin:10px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.7;text-align:left;direction:ltr}
 .pronunciation-note{margin-top:12px;padding:12px 14px;border:1px solid #c9a86a;border-radius:12px;background:var(--soft);line-height:1.65}
 .pronunciation-note p{margin:6px 0 0}
+.arabic-no-russian-equivalent{display:inline;color:#b91c1c;background:#fee2e2;border-radius:4px;padding:0 2px;box-shadow:0 0 0 1px #ef444455;font-weight:800}
+.arabic-phonetics-notice{margin:7px 0 9px;padding:7px 10px;border:1px solid #c9a86a;border-radius:9px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.55;text-align:left;direction:ltr}
 </style>
 <script src="./pwa.js"></script>
 </body></html>
