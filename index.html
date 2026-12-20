@@ -3272,4 +3272,35 @@ function showNativeReminder(kind,title,body){
 .special-arabic-sounds p{margin:8px 0 5px}
 </style>
 <script src="./pwa.js"></script>
+<dialog id="appUpdateDialog" class="app-update-dialog" aria-labelledby="appUpdateTitle">
+ <button type="button" id="appUpdateClose" aria-label="Закрыть">✕</button>
+ <h2 id="appUpdateTitle">Доступно обновление</h2>
+ <p id="appUpdateText">Доступна новая версия приложения Нибрас аль-Хакк.</p>
+ <div class="actions"><button type="button" class="btn primary" id="appUpdateNow">Обновить сейчас</button><button type="button" class="btn" id="appUpdateLater">Позже</button></div>
+</dialog>
+<style>.app-update-dialog{width:min(520px,calc(100% - 28px));border:2px solid #b8964f;border-radius:16px;padding:18px 20px;background:#fffaec;color:#1b2b24;text-align:right}.app-update-dialog::backdrop{background:#0a1412cc}.app-update-dialog h2{margin:0 0 8px}.app-update-dialog #appUpdateClose{float:left;width:36px;height:36px;border-radius:50%;border:0;background:#1d6b55;color:#fff}</style>
+<script id="nibras-app-update-check">
+(()=>{
+ if(!window.NibrasAndroid)return;
+ const LOCAL_VERSION=7;
+ const UPDATE_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/update.json';
+ const APK_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/Nibras-al-Haqq.apk';
+ const dialog=document.getElementById('appUpdateDialog');
+ if(!dialog)return;
+ document.getElementById('appUpdateClose').onclick=()=>dialog.close();
+ document.getElementById('appUpdateLater').onclick=()=>{try{localStorage.setItem('nibras_update_later',String(Date.now()))}catch(e){}dialog.close()};
+ document.getElementById('appUpdateNow').onclick=()=>{
+  if(typeof window.NibrasAndroid.openExternalUrl==='function'){window.NibrasAndroid.openExternalUrl(APK_URL);return}
+  window.location.assign(APK_URL);
+ };
+ fetch(UPDATE_URL,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(info=>{
+  const latest=+(info.versionCode||0);
+  if(latest<=LOCAL_VERSION)return;
+  let later=0;try{later=+(localStorage.getItem('nibras_update_later')||0)}catch(e){}
+  if(Date.now()-later<24*60*60*1000)return;
+  document.getElementById('appUpdateText').textContent=`Доступна новая версия ${info.versionName||''}. Нажмите «Обновить сейчас», сохраните APK и разрешите установку обновления.`;
+  if(!dialog.open)dialog.showModal();
+ }).catch(()=>{});
+})();
+</script>
 </body></html>
