@@ -2535,15 +2535,17 @@ const $=id=>document.getElementById(id),say=m=>{try{toast(m)}catch(e){}};
 const ab=document.querySelector('#aboutBox .aboutPersonal');
 if(ab){
 /* اختياري: رابط تحميل مباشر لملف الـAPK بعد رفعه (Google Drive / GitHub...) يُستخدم فقط عند التشغيل خارج التطبيق */
-const APK_URL='';
+const APK_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/Nibras-al-Haqq.apk';
 const MSG='Нибрас аль-Хакк: приложение для Корана, намаза и азкаров, работающее без интернета; личный труд ради лика Всевышнего Аллаха.';
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){}
 try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
 const b=document.createElement('button');b.type='button';b.className='btn primary nbshare';b.textContent='Поделиться приложением';
 b.onclick=async()=>{
-/* 1) داخل تطبيق الأندرويد: مشاركة ملف الـAPK عبر الإضافة الأصلية ShareApk */
+/* 1) داخل تطبيق الأندرويد الأصلي: مشاركة الرابط عبر واجهة التطبيق إن كانت доступна */
+try{if(window.NibrasAndroid&&typeof window.NibrasAndroid.shareApp==='function'){window.NibrasAndroid.shareApp(MSG,APK_URL);return}}catch(e){}
+/* 2) внутри приложений с плагином ShareApk */
 try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()){await C.registerPlugin('ShareApk').share({title:'Нибрас',text:MSG});return}}catch(e){if(!(e&&/cancel/i.test(String(e.message||e))))say('Не удалось поделиться файлом приложения')}
-/* 2) خارج التطبيق: مشاركة رابط الـAPK إن وُجد، وإلا نص التعريف */
+/* 3) خارج приложения: системная ссылка или копирование ссылки */
 const url=APK_URL||(/^https?:/.test(location.href)?location.href:'');
 try{if(navigator.share){await navigator.share({title:'Нибрас',text:MSG,url:url||undefined});return}}catch(e){if(e&&e.name==='AbortError')return}
 say((await copyText(MSG+(url?'\n'+url:'')))?'Текст для отправки скопирован':'Не удалось поделиться')};
