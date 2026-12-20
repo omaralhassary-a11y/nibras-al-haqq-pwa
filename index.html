@@ -972,7 +972,7 @@ body.focus #barsHandle{
 <body>
 <noscript><div style="position:sticky;top:0;z-index:99999;background:#fff3cd;color:#3b2f1e;padding:14px 16px;text-align:center;font:16px/1.8 Tahoma,sans-serif;border-bottom:2px solid #bd9954;direction:rtl">⚠️ Этот просмотрщик не запускает инструменты страницы (навигацию и кнопки). Откройте файл в браузере, например <b>Safari</b> или <b>Chrome</b> чтобы всё работало полностью.</div></noscript>
 
-<header class="top"><div class="topin"><div class="toprow"><div class="brand"><div class="seal">۞</div><div><h1>نِبْرَاسُ الْحَقِّ</h1><small><span class="t1">Свет, который ведёт</span><i class="sep"></i><span class="t2">и след, который остаётся</span></small></div></div><div class="actions"><button class="btn ghost" id="themeBtn">☾ Ночной режим</button><button class="btn ghost" id="exportBtn">Сохранить резервную копию</button><button class="btn ghost" id="importBtn">Импортировать копию</button><input id="importFile" type="file" accept="application/json,.json" style="display:none"></div></div><div class="hero"><div class="eyebrow">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><h2>Пусть у твоего сердца будет неиссякаемый вирд</h2><p class="platform-description">Комплексная платформа для Корана: чтение священного Корана, краткий тафсир аль-Муйассар, поиск по хадисам, средства для заучивания и повторения — твой спутник на пути изучения, размышления и действия по Книге Аллаха и Сунне Его Пророка ﷺ.</p></div></div></header>
+<header class="top"><div class="topin"><div class="toprow"><div class="brand"><div class="seal">۞</div><div><h1>Нибрас аль-Хакк</h1><small><span class="t1">Свет, который ведёт</span><i class="sep"></i><span class="t2">и след, который остаётся</span></small></div></div><div class="actions"><button class="btn ghost" id="themeBtn">☾ Ночной режим</button><button class="btn ghost" id="exportBtn">Сохранить резервную копию</button><button class="btn ghost" id="importBtn">Импортировать копию</button><input id="importFile" type="file" accept="application/json,.json" style="display:none"></div></div><div class="hero"><div class="eyebrow">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><h2>Пусть у твоего сердца будет неиссякаемый вирд</h2><p class="platform-description">Комплексная платформа для Корана: чтение священного Корана, краткий тафсир аль-Муйассар, поиск по хадисам, средства для заучивания и повторения — твой спутник на пути изучения, размышления и действия по Книге Аллаха и Сунне Его Пророка ﷺ.</p></div></div></header>
 <main class="shell">
 <nav class="nav" id="nav"><button data-tab="home" class="active">Главная</button><button data-tab="quran">Священный Коран</button><button data-tab="prayer">Время намаза</button><button data-tab="hadiths">Сорок хадисов ан-Навави</button><button data-tab="stories">Истории пророков</button><button data-tab="qibla">Направление киблы</button><button data-tab="memorize">Заучивание и повторение</button><button data-tab="adhkar">Азкары</button><button data-tab="history">Журнал поклонения</button><button data-tab="khatma">Хатм и достижения</button><button data-tab="notes">Мои заметки</button></nav>
 <section id="home" class="section active"><div class="grid">
@@ -3266,6 +3266,7 @@ function showNativeReminder(kind,title,body){
 .quran-pronunciation{margin:8px 0 14px;padding:10px 12px;border-right:3px solid var(--gold,#d7b76d);border-radius:8px;background:var(--soft);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.75;text-align:left;direction:ltr}
 .quran-pronunciation::before{content:"Произношение: ";display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase}
 .coach-pronunciation{margin:10px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.7;text-align:left;direction:ltr}
+.brand h1{direction:ltr!important;font-family:Tahoma,"Segoe UI",sans-serif!important;color:#e6c982!important;letter-spacing:normal!important}
 .special-arabic-sounds{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px;line-height:1.55}
 .special-arabic-sounds summary{cursor:pointer;font-weight:700}
 .special-arabic-sounds p{margin:8px 0 5px}
@@ -3335,7 +3336,7 @@ function showNativeReminder(kind,title,body){
 <script id="nibras-app-update-check">
 (()=>{
  if(!window.NibrasAndroid)return;
- const LOCAL_VERSION=10;
+ const LOCAL_VERSION=11;
  const UPDATE_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/update.json';
  const APK_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/Nibras-al-Haqq.apk';
  const dialog=document.getElementById('appUpdateDialog');
