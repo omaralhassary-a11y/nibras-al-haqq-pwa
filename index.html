@@ -3279,10 +3279,64 @@ function showNativeReminder(kind,title,body){
  <div class="actions"><button type="button" class="btn primary" id="appUpdateNow">Обновить сейчас</button><button type="button" class="btn" id="appUpdateLater">Позже</button></div>
 </dialog>
 <style>.app-update-dialog{width:min(520px,calc(100% - 28px));border:2px solid #b8964f;border-radius:16px;padding:18px 20px;background:#fffaec;color:#1b2b24;text-align:right}.app-update-dialog::backdrop{background:#0a1412cc}.app-update-dialog h2{margin:0 0 8px}.app-update-dialog #appUpdateClose{float:left;width:36px;height:36px;border-radius:50%;border:0;background:#1d6b55;color:#fff}</style>
+<script id="nibras-dialog-back-gesture">
+(()=>{
+ const dialogIds=['aboutBox','dedicationBox','permissionBox','appUpdateDialog'];
+ const closeDialog=(dialog)=>{
+  if(!dialog||!dialog.open)return false;
+  dialog.close();
+  if(typeof tab==='function')tab('home');
+  if(history.state?.nibrasDialog)history.back();
+  return true;
+ };
+ if(window.HTMLDialogElement){
+ const nativeShowModal=HTMLDialogElement.prototype.showModal;
+ HTMLDialogElement.prototype.showModal=function(){
+  if(!this.open){
+   history.pushState({nibrasDialog:this.id||true},'',location.href);
+  }
+  return nativeShowModal.call(this);
+ };
+ }
+ dialogIds.forEach(id=>{
+  const dialog=document.getElementById(id);
+  if(!dialog)return;
+  const closeButton=dialog.querySelector('button[id$="Close"],#aboutClose');
+  if(closeButton){
+   closeButton.addEventListener('click',()=>{
+    closeDialog(dialog);
+   });
+  }
+  let startX=0,startY=0;
+  dialog.addEventListener('touchstart',event=>{
+   if(!event.changedTouches?.length)return;
+   startX=event.changedTouches[0].clientX;
+   startY=event.changedTouches[0].clientY;
+  },{passive:true});
+  dialog.addEventListener('touchend',event=>{
+   if(!event.changedTouches?.length)return;
+   const endX=event.changedTouches[0].clientX;
+   const endY=event.changedTouches[0].clientY;
+   if(endX-startX>70&&Math.abs(endY-startY)<45)closeDialog(dialog);
+  },{passive:true});
+ });
+ window.addEventListener('popstate',()=>{
+  let closed=false;
+  dialogIds.forEach(id=>{if(closeDialog(document.getElementById(id)))closed=true});
+  if(closed&&typeof tab==='function')tab('home');
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+   const open=[...dialogIds].map(id=>document.getElementById(id)).find(d=>d?.open);
+   if(open)closeDialog(open);
+  }
+ });
+})();
+</script>
 <script id="nibras-app-update-check">
 (()=>{
  if(!window.NibrasAndroid)return;
- const LOCAL_VERSION=7;
+ const LOCAL_VERSION=9;
  const UPDATE_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/update.json';
  const APK_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/Nibras-al-Haqq.apk';
  const dialog=document.getElementById('appUpdateDialog');
