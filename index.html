@@ -1150,7 +1150,7 @@ function quranTanween(t){return t
 AYAT.forEach(a=>a[2]=quranTanween(a[2]));
 let state={};try{state=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){};state.read=state.read||{};state.bookmarks=state.bookmarks||[];state.notes=state.notes||[];state.prayers=state.prayers||{};state.dhikr=state.dhikr||{};state.dhikrDay=state.dhikrDay||{};state.adhkarDone=state.adhkarDone||{};state.theme=state.theme||'light';state.goal=state.goal||4;state.days=state.days||30;state.lastSurah=state.lastSurah||1;state.lastPage=state.lastPage||1;state.tasbih=state.tasbih||0;state.memorized=state.memorized||[];
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,400)}addEventListener('pagehide',()=>{clearTimeout(saveT);saveNow()});function saveNow(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Не удалось сохранить локально; возможно, память заполнена.')}}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}function arI(n){return Number(n).toLocaleString('ar-EG')}function ar(n){return String(n)}function ruPl(n,a,b,c){n=Math.abs(n);const m=n%100,k=n%10;return m>10&&m<20?c:k===1?a:k>1&&k<5?b:c}
-function tab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='home')renderHome();if(id==='prayer')renderPrayer();if(id==='qibla')renderQibla();if(id==='stories')renderStories();if(id==='hadiths')renderHadiths();if(id==='memorize')renderMemorize();if(id==='khatma')renderKhatma();if(id==='notes')renderNotes();if(id==='adhkar')renderDhikr(activeDhikr)}
+function tab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='home')renderHome();if(id==='prayer')renderPrayer();if(id==='qibla')renderQibla();if(id==='stories')renderStories();if(id==='hadiths')renderHadiths();if(id==='memorize')renderMemorize();if(id==='khatma')renderKhatma();if(id==='notes')renderNotes();if(id==='adhkar')renderDhikr(activeDhikr);if(id==='history')renderHistory()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function ayahText(s,a,t){let txt=t;if(a===1&&s!==1&&s!==9){let w=txt.trim().split(/\s+/);let norm=x=>x.normalize('NFD').replace(/[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g,'').replace(/ٱ/g,'ا');let prefix=w.slice(0,4).map(norm).join(' ');if(prefix==='بسم الله الرحمن الرحيم')txt=w.slice(4).join(' ')}return txt}
 const MADANI=new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
@@ -3339,7 +3339,7 @@ function showNativeReminder(kind,title,body){
 <script id="nibras-app-update-check">
 (()=>{
  if(!window.NibrasAndroid)return;
- const LOCAL_VERSION=14;
+ const LOCAL_VERSION=15;
  const UPDATE_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/update.json';
  const APK_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/Nibras-al-Haqq.apk';
  const dialog=document.getElementById('appUpdateDialog');

@@ -1,4 +1,4 @@
-const CACHE = "nibras-pwa-v28";
+const CACHE = "nibras-pwa-v29";
 const APP_SHELL = [
   "./",
   "./index.html",
