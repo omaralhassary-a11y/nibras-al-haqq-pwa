@@ -2033,16 +2033,19 @@ function pct(a,b){return b?Math.round(a/b*100):0}
 function hijriOf(d){try{return new Intl.DateTimeFormat('ru-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}}
 function weekRange(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return[addDays(t0,-6),t0]}
 
-let _n0=new Date(),histY=_n0.getFullYear(),histM=_n0.getMonth(),histSel=todayKey();
-function histPick(k){histSel=k;renderHistory()}
-function histMonth(n){const now=new Date(),cur=now.getFullYear()*12+now.getMonth();let v=histY*12+histM+n;if(v>cur)return;histY=Math.floor(v/12);histM=v%12;renderHistory()}
-function histToday(){const d=new Date();histY=d.getFullYear();histM=d.getMonth();histSel=todayKey();renderHistory()}
+window.histY=(new Date()).getFullYear();
+window.histM=(new Date()).getMonth();
+window.histSel=todayKey();
+function histPick(k){window.histSel=k;renderHistory()}
+function histMonth(n){const now=new Date(),cur=now.getFullYear()*12+now.getMonth();let v=window.histY*12+window.histM+n;if(v>cur)return;window.histY=Math.floor(v/12);window.histM=v%12;renderHistory()}
+function histToday(){const d=new Date();window.histY=d.getFullYear();window.histM=d.getMonth();window.histSel=todayKey();renderHistory()}
 function histTogglePrayer(k,n){if(k>todayKey())return;const a=state.prayers[k]||[];state.prayers[k]=a.includes(n)?a.filter(x=>x!==n):[...new Set([...a,n])];save();renderHistory();if(k===todayKey()){try{renderChecks()}catch(e){}}}
 function histToggleAdhkar(k,c){if(k>todayKey())return;state.adhkarDone[k]=state.adhkarDone[k]||{};state.adhkarDone[k][c]=!state.adhkarDone[k][c];save();renderHistory();if(k===todayKey()){try{renderHomeWeek()}catch(e){}}}
 
 function renderHistory(){
+ if(!window.histY||!window.histM||!window.histSel){const d=new Date();window.histY=d.getFullYear();window.histM=d.getMonth();window.histSel=todayKey()}
  const now=new Date(),tk=todayKey();
- if(!histSel||histSel>tk)histSel=tk;
+ if(!window.histSel||window.histSel>tk)window.histSel=tk;
  // الأسبوع
  const [wf,wt]=weekRange(),w=rangeStats(wf,wt);
  $('hWeekNote').textContent=w.days?'с начала ведения журнала — '+ar(w.days)+' '+(w.days===1?'дн.':'дн.')+' учтено':'Начните отмечать свои намазы, и здесь появится статистика';
@@ -2051,27 +2054,27 @@ function renderHistory(){
  let bars='';for(let i=6;i>=0;i--){const d=addDays(wt,-i),k=dKey(d),c=dayPrayers(k);bars+=`<div class="wkb${k===tk?' today':''}"><div class="bar"><b class="${c?'':'z'}" style="height:${c?Math.max(10,c/5*60):4}px"></b></div><span>${new Intl.DateTimeFormat('ru',{weekday:'short'}).format(d)}</span><span>${ar(c)}</span></div>`}
  $('hWeekBars').innerHTML=bars;
  // التقويم
- $('hMonthTitle').textContent=new Intl.DateTimeFormat('ru',{month:'long',year:'numeric'}).format(new Date(histY,histM,1));
- $('hNext').disabled=(histY*12+histM)>=(now.getFullYear()*12+now.getMonth());
+ $('hMonthTitle').textContent=new Intl.DateTimeFormat('ru',{month:'long',year:'numeric'}).format(new Date(window.histY,window.histM,1));
+ $('hNext').disabled=(window.histY*12+window.histM)>=(now.getFullYear()*12+now.getMonth());
  $('hWd').innerHTML=['Сб','Вс','Пн','Вт','Ср','Чт','Пт'].map(x=>`<span>${x}</span>`).join('');
- const first=new Date(histY,histM,1),dim=new Date(histY,histM+1,0).getDate(),off=(first.getDay()+1)%7;
+ const first=new Date(window.histY,window.histM,1),dim=new Date(window.histY,window.histM+1,0).getDate(),off=(first.getDay()+1)%7;
  let h='';for(let i=0;i<off;i++)h+='<span class="cal-day blank"></span>';
- for(let day=1;day<=dim;day++){const k=dKey(new Date(histY,histM,day)),fut=k>tk,c=fut?0:dayPrayers(k),fl=adhkarFlags(k),cls=['cal-day'];
-  if(fut)cls.push('future');else if(c===5)cls.push('full');else if(c>0)cls.push('part');if(k===tk)cls.push('today');if(k===histSel)cls.push('sel');
+ for(let day=1;day<=dim;day++){const k=dKey(new Date(window.histY,window.histM,day)),fut=k>tk,c=fut?0:dayPrayers(k),fl=adhkarFlags(k),cls=['cal-day'];
+  if(fut)cls.push('future');else if(c===5)cls.push('full');else if(c>0)cls.push('part');if(k===tk)cls.push('today');if(k===window.histSel)cls.push('sel');
   const dots=PRAYERS.map(p=>`<i class="${(state.prayers[k]||[]).includes(p)?'on':''}"></i>`).join(''),ok=(fl.morning&&fl.evening)?'<span class="ok">✦</span>':'';
   h+=`<button type="button" class="${cls.join(' ')}" ${fut?'disabled':''} onclick="histPick('${k}')" aria-label="${ar(day)} — ${ar(c)} из 5 намазов"><span>${ar(day)}</span><span class="dots">${dots}</span>${ok}</button>`}
  $('hCal').innerHTML=h;
  // إحصائيات الشهر
- const ms=new Date(histY,histM,1),me=new Date(histY,histM+1,0),mTo=me>new Date(now.getFullYear(),now.getMonth(),now.getDate())?new Date(now.getFullYear(),now.getMonth(),now.getDate()):me,m=rangeStats(ms,mTo);
+ const ms=new Date(window.histY,window.histM,1),me=new Date(window.histY,window.histM+1,0),mTo=me>new Date(now.getFullYear(),now.getMonth(),now.getDate())?new Date(now.getFullYear(),now.getMonth(),now.getDate()):me,m=rangeStats(ms,mTo);
  let mc=`<h3>Статистика месяца</h3>`;
  if(!m.days)mc+='<p class="muted">В этом месяце нет учтённых дней.</p>';
  else mc+=`<div class="big">${ar(pct(m.prayers,m.days*5))}%</div><div class="muted">${ar(m.prayers)} из ${ar(m.days*5)} намазов за ${ar(m.days)} дн.</div><div class="progress" style="margin:10px 0 14px"><i style="width:${pct(m.prayers,m.days*5)}%"></i></div>`+PRAYERS.map(p=>`<div class="pbar"><span>${p}</span><div class="progress"><i style="width:${pct(m.per[p],m.days)}%"></i></div><em>${ar(m.per[p])}/${ar(m.days)}</em></div>`).join('')+`<p class="muted" style="margin:12px 0 4px">Дней со всеми пятью намазами: <b>${ar(m.full)}</b></p><p class="muted" style="margin:4px 0">Утренние азкары: <b>${ar(m.morning)}</b> · вечерние: <b>${ar(m.evening)}</b> · перед сном: <b>${ar(m.sleep)}</b> дн.</p><p class="muted" style="margin:4px 0">Страниц прочитано: <b>${ar(m.pages)}</b></p>`;
  mc+=`<p class="muted" style="margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line)">Текущая серия пяти намазов: <b>${ar(st.cur)}</b> дн. · Самая длинная: <b>${ar(st.best)}</b></p>`;
  $('hMonthCard').innerHTML=mc;
  // محرّر اليوم
- const sd=parseKey(histSel),fl=adhkarFlags(histSel),arr=state.prayers[histSel]||[],isT=histSel===tk;
+ const sd=parseKey(window.histSel),fl=adhkarFlags(window.histSel),arr=state.prayers[window.histSel]||[],isT=window.histSel===tk;
  const full=new Intl.DateTimeFormat('ru',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(sd),hj=hijriOf(sd);
- $('hDayEditor').innerHTML=`<div class="statrow" style="flex-wrap:wrap"><div><h3 style="margin:0">${isT?'Сегодня — ':''}${full}</h3><div class="muted">${hj}</div></div>${isT?'':'<button class="btn" onclick="histToday()">Вернуться к сегодняшнему дню</button>'}</div><div class="muted" style="margin:14px 0 8px">Намазы — нажмите, чтобы отметить или отменить</div><div class="hed">${PRAYERS.map(p=>`<button type="button" class="hbtn ${arr.includes(p)?'on':''}" aria-pressed="${arr.includes(p)}" onclick="histTogglePrayer('${histSel}','${p}')">${arr.includes(p)?'✓ ':''}${p}</button>`).join('')}</div><div class="muted" style="margin:16px 0 8px">Азкары</div><div class="hed3">${TRACKED.map(x=>`<button type="button" class="hbtn ${fl[x[0]]?'on':''}" aria-pressed="${!!fl[x[0]]}" onclick="histToggleAdhkar('${histSel}','${x[0]}')">${fl[x[0]]?'✓ ':''}${x[1]}</button>`).join('')}</div><p class="muted" style="margin:14px 0 0">Прочитанные страницы Мусхафа за этот день: <b>${ar(state.read[histSel]||0)}</b>. Вы можете изменить любой прошлый день, если забыли его отметить.</p>`;
+ $('hDayEditor').innerHTML=`<div class="statrow" style="flex-wrap:wrap"><div><h3 style="margin:0">${isT?'Сегодня — ':''}${full}</h3><div class="muted">${hj}</div></div>${isT?'':'<button class="btn" onclick="histToday()">Вернуться к сегодняшнему дню</button>'}</div><div class="muted" style="margin:14px 0 8px">Намазы — нажмите, чтобы отметить или отменить</div><div class="hed">${PRAYERS.map(p=>`<button type="button" class="hbtn ${arr.includes(p)?'on':''}" aria-pressed="${arr.includes(p)}" onclick="histTogglePrayer('${window.histSel}','${p}')">${arr.includes(p)?'✓ ':''}${p}</button>`).join('')}</div><div class="muted" style="margin:16px 0 8px">Азкары</div><div class="hed3">${TRACKED.map(x=>`<button type="button" class="hbtn ${fl[x[0]]?'on':''}" aria-pressed="${!!fl[x[0]]}" onclick="histToggleAdhkar('${window.histSel}','${x[0]}')">${fl[x[0]]?'✓ ':''}${x[1]}</button>`).join('')}</div><p class="muted" style="margin:14px 0 0">Прочитанные страницы Мусхафа за этот день: <b>${ar(state.read[window.histSel]||0)}</b>. Вы можете изменить любой прошлый день, если забыли его отметить.</p>`;
 }
 
 function renderHomeWeek(){
@@ -3336,7 +3339,7 @@ function showNativeReminder(kind,title,body){
 <script id="nibras-app-update-check">
 (()=>{
  if(!window.NibrasAndroid)return;
- const LOCAL_VERSION=12;
+ const LOCAL_VERSION=14;
  const UPDATE_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/update.json';
  const APK_URL='https://omaralhassary-a11y.github.io/nibras-al-haqq-pwa/Nibras-al-Haqq.apk';
  const dialog=document.getElementById('appUpdateDialog');
