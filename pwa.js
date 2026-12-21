@@ -114,7 +114,7 @@
 })();
 
 
-document.getElementById("arabic-sounds")?.remove();
+
 
 
 const arabicSoundsStyle = document.createElement("style");
