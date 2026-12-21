@@ -112,3 +112,6 @@
     }
   });
 })();
+
+
+document.getElementById("arabic-sounds")?.remove();
