@@ -1,4 +1,4 @@
-const CACHE = "nibras-pwa-v31";
+const CACHE = "nibras-pwa-v32";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,19 @@ const APP_SHELL = [
   "./icon-192.png",
   "./icon-512.png"
 ];
+
+async function withoutSpecialArabicSounds(response) {
+  const html = await response.text();
+  const cleaned = html.replace(/<details class="special-arabic-sounds">[\s\S]*?<\/details>/, "");
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  headers.delete("content-encoding");
+  return new Response(cleaned, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -33,13 +46,17 @@ self.addEventListener("fetch", event => {
 
   if (isNavigation) {
     event.respondWith(
-      fetch(request).then(response => {
+      fetch(request).then(async response => {
         if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put("./index.html", copy));
+          const clean = await withoutSpecialArabicSounds(response);
+          caches.open(CACHE).then(cache => cache.put("./index.html", clean.clone()));
+          return clean;
         }
         return response;
-      }).catch(() => caches.match("./index.html"))
+      }).catch(async () => {
+        const cached = await caches.match("./index.html");
+        return cached ? withoutSpecialArabicSounds(cached) : cached;
+      })
     );
     return;
   }
