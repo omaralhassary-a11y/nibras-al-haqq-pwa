@@ -118,5 +118,5 @@
 
 
 const arabicSoundsStyle = document.createElement("style");
-arabicSoundsStyle.textContent = "#arabic-sounds{display:none!important}";
+arabicSoundsStyle.textContent = ".special-arabic-sounds{display:none!important}";
 document.head.appendChild(arabicSoundsStyle);
