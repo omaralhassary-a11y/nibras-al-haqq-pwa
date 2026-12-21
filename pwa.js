@@ -112,3 +112,11 @@
     }
   });
 })();
+
+
+
+
+
+const arabicSoundsStyle = document.createElement("style");
+arabicSoundsStyle.textContent = ".special-arabic-sounds{display:none!important}";
+document.head.appendChild(arabicSoundsStyle);
